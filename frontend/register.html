@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSU Gensan - Student Registration</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-orange: #FF6B35;
+            --dark-orange: #E55A2B;
+            --light-orange: #FF8B5A;
+            --pale-orange: #FFF5F0;
+            --accent-blue: #4285F4;
+            --dark-gray: #333333;
+            --medium-gray: #666666;
+            --light-gray: #f8f9fa;
+            --success-green: #28a745;
+            --warning-orange: #ff9800;
+            --danger-red: #dc3545;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #fff8f5 0%, #ffeae2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            padding-bottom: 2rem;
+        }
+        
+        .msu-header {
+            background: linear-gradient(to right, var(--primary-orange), var(--dark-orange));
+            color: white;
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .msu-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .msu-logo-container {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .msu-logo-icon {
+            color: var(--primary-orange);
+            font-size: 2.5rem;
+        }
+        
+        .registration-card {
+            max-width: 750px;
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(255, 107, 53, 0.1);
+            overflow: hidden;
+            margin: 0 auto;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: white;
+        }
+        
+        .registration-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.15);
+        }
+        
+        .card-header {
+            background: linear-gradient(to right, var(--primary-orange), var(--dark-orange));
+            color: white;
+            padding: 1.8rem;
+            text-align: center;
+            border-bottom: none;
+            position: relative;
+        }
+        
+        .card-header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 5%;
+            width: 90%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+        }
+        
+        .card-body {
+            padding: 2.5rem 3rem;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: var(--dark-gray);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        
+        .form-control {
+            padding: 0.85rem 1rem;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s;
+            font-size: 1rem;
+            width: 100%;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-orange);
+            box-shadow: 0 0 0 0.25rem rgba(255, 107, 53, 0.2);
+        }
+        
+        .input-group-text {
+            background-color: var(--pale-orange);
+            border: 2px solid #e0e0e0;
+            border-right: none;
+            border-radius: 10px 0 0 10px;
+            color: var(--primary-orange);
+        }
+        
+        .password-toggle {
+            cursor: pointer;
+            background-color: var(--pale-orange);
+            border: 2px solid #e0e0e0;
+            border-left: none;
+            border-radius: 0 10px 10px 0;
+            color: var(--primary-orange);
+            transition: all 0.2s;
+        }
+        
+        .password-toggle:hover {
+            background-color: var(--light-orange);
+            color: white;
+        }
+        
+        .form-text {
+            font-size: 0.85rem;
+            color: var(--medium-gray);
+            margin-top: 0.3rem;
+            display: block;
+        }
+        
+        .btn-register {
+            background: linear-gradient(to right, var(--primary-orange), var(--dark-orange));
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 1.5rem;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-register::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
+        }
+        
+        .btn-register:hover {
+            background: linear-gradient(to right, var(--dark-orange), #D1491F);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+        }
+        
+        .btn-register:hover::before {
+            left: 100%;
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 2rem;
+            color: var(--medium-gray);
+            padding-top: 1.5rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .login-link a {
+            color: var(--primary-orange);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            position: relative;
+        }
+        
+        .login-link a::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-orange);
+            transition: width 0.3s;
+        }
+        
+        .login-link a:hover {
+            color: var(--dark-orange);
+        }
+        
+        .login-link a:hover::after {
+            width: 100%;
+        }
+        
+        .validation-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: none;
+            z-index: 5;
+        }
+        
+        .valid-icon {
+            color: var(--success-green);
+        }
+        
+        .invalid-icon {
+            color: var(--danger-red);
+        }
+        
+        .field-required::after {
+            content: " *";
+            color: var(--danger-red);
+        }
+        
+        .progress-container {
+            margin-bottom: 2rem;
+        }
+        
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary-orange), var(--dark-orange));
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 4px;
+        }
+        
+        .password-strength {
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .password-requirements {
+            background-color: var(--pale-orange);
+            border-radius: 10px;
+            padding: 1.2rem;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+        }
+        
+        .requirement {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .requirement i {
+            margin-right: 10px;
+            font-size: 0.8rem;
+            width: 16px;
+            text-align: center;
+        }
+        
+        .requirement.met {
+            color: var(--success-green);
+        }
+        
+        .requirement.unmet {
+            color: var(--medium-gray);
+        }
+        
+        @media (max-width: 768px) {
+            .registration-card {
+                margin: 0 1rem;
+                border-radius: 15px;
+            }
+            
+            .card-body {
+                padding: 1.8rem;
+            }
+            
+            .msu-header {
+                padding: 0.8rem 0;
+            }
+        }
+        
+        .input-group.has-validation {
+            position: relative;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .alert-custom {
+            border-radius: 10px;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+        
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+        
+        .footer-text {
+            color: var(--medium-gray);
+            font-size: 0.9rem;
+        }
+        
+        .footer-text i {
+            color: var(--primary-orange);
+            margin-right: 5px;
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon .form-control {
+            padding-right: 40px;
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin-right: -10px;
+            margin-left: -10px;
+        }
+        
+        .form-col {
+            padding-right: 10px;
+            padding-left: 10px;
+            flex: 1 0 0%;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-col-4 {
+            flex: 0 0 auto;
+            width: 33.333333%;
+        }
+        
+        .form-col-6 {
+            flex: 0 0 auto;
+            width: 50%;
+        }
+        
+        .form-col-12 {
+            flex: 0 0 auto;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with MSU branding -->
+    <div class="msu-header">
+        <div class="container">
+            <div class="d-flex align-items-center">
+                <div class="msu-logo-container">
+                    <i class="fas fa-university msu-logo-icon"></i>
+                </div>
+                <div>
+                    <h3 class="mb-1">MSU Gensan</h3>
+                    <p class="mb-0" style="opacity: 0.95;">Mindanao State University - General Santos</p>
+                    <p class="mb-0 small" style="opacity: 0.8;">Student Registration Portal</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="registration-card">
+            <div class="card-header">
+                <h3 class="mb-2"><i class="fas fa-user-graduate me-2"></i>Student Registration</h3>
+                <p class="mb-0" style="opacity: 0.95;">Create your student account to access campus resources</p>
+            </div>
+            
+            <div class="card-body">
+                <!-- Progress indicator -->
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span class="text-muted">Form Completion</span>
+                        <span id="progressPercent" class="fw-bold" style="color: var(--primary-orange);">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="formProgress"></div>
+                    </div>
+                </div>
+                
+                <form id="registrationForm">
+                    <!-- Name Row -->
+                    <div class="form-row">
+                        <div class="form-col form-col-4">
+                            <label for="firstName" class="form-label field-required">First Name</label>
+                            <div class="input-with-icon">
+                                <input type="text" class="form-control" id="firstName" placeholder="Enter first name">
+                                <span class="validation-icon valid-icon" id="firstNameValid"><i class="fas fa-check-circle"></i></span>
+                                <span class="validation-icon invalid-icon" id="firstNameInvalid"><i class="fas fa-times-circle"></i></span>
+                            </div>
+                            <small class="form-text">Your legal first name</small>
+                        </div>
+                        
+                        <div class="form-col form-col-4">
+                            <label for="middleName" class="form-label">Middle Name</label>
+                            <input type="text" class="form-control" id="middleName" placeholder="Optional">
+                            <small class="form-text">Middle name or initial (optional)</small>
+                        </div>
+                        
+                        <div class="form-col form-col-4">
+                            <label for="lastName" class="form-label field-required">Last Name</label>
+                            <div class="input-with-icon">
+                                <input type="text" class="form-control" id="lastName" placeholder="Enter last name">
+                                <span class="validation-icon valid-icon" id="lastNameValid"><i class="fas fa-check-circle"></i></span>
+                                <span class="validation-icon invalid-icon" id="lastNameInvalid"><i class="fas fa-times-circle"></i></span>
+                            </div>
+                            <small class="form-text">Your family name</small>
+                        </div>
+                    </div>
+                    
+                    <!-- Student ID and Email Row -->
+                    <div class="form-row">
+                        <div class="form-col form-col-6">
+                            <label for="studentId" class="form-label field-required">Student ID</label>
+                            <div class="input-group input-with-icon">
+                                <span class="input-group-text"><i class="fas fa-id-card"></i></span>
+                                <input type="text" class="form-control" id="studentId" placeholder="0000-0000">
+                                <span class="validation-icon valid-icon" id="studentIdValid"><i class="fas fa-check-circle"></i></span>
+                                <span class="validation-icon invalid-icon" id="studentIdInvalid"><i class="fas fa-times-circle"></i></span>
+                            </div>
+                            <small class="form-text">Format: 0000-0000</small>
+                        </div>
+                        
+                        <div class="form-col form-col-6">
+                            <label for="email" class="form-label field-required">Email Address</label>
+                            <div class="input-group input-with-icon">
+                                <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                <input type="email" class="form-control" id="email" placeholder="username@msugensan.edu.ph">
+                                <span class="validation-icon valid-icon" id="emailValid"><i class="fas fa-check-circle"></i></span>
+                                <span class="validation-icon invalid-icon" id="emailInvalid"><i class="fas fa-times-circle"></i></span>
+                            </div>
+                            <small class="form-text">Must end with @msugensan.edu.ph</small>
+                        </div>
+                    </div>
+                    
+                    <!-- Password Field -->
+                    <div class="form-row">
+                        <div class="form-col form-col-12">
+                            <label for="password" class="form-label field-required">Password</label>
+                            <div class="input-group input-with-icon">
+                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                <input type="password" class="form-control" id="password" placeholder="Create a strong password">
+                                <button class="btn password-toggle" type="button" id="togglePassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <span class="validation-icon valid-icon" id="passwordValid"><i class="fas fa-check-circle"></i></span>
+                                <span class="validation-icon invalid-icon" id="passwordInvalid"><i class="fas fa-times-circle"></i></span>
+                            </div>
+                            
+                            <div class="password-strength">
+                                <small>Password strength: <span id="strengthText" class="fw-bold">None</span></small>
+                                <div class="progress mt-1" style="height: 6px; border-radius: 3px;">
+                                    <div id="strengthBar" class="progress-bar" role="progressbar" style="width: 0%; border-radius: 3px;"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="password-requirements">
+                                <p class="small fw-bold mb-2" style="color: var(--primary-orange);">Password Requirements:</p>
+                                <div class="requirement unmet" id="reqLength">
+                                    <i class="fas fa-circle"></i>
+                                    <span>At least 8 characters</span>
+                                </div>
+                                <div class="requirement unmet" id="reqLetter">
+                                    <i class="fas fa-circle"></i>
+                                    <span>Contains letters</span>
+                                </div>
+                                <div class="requirement unmet" id="reqNumber">
+                                    <i class="fas fa-circle"></i>
+                                    <span>Contains numbers</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <div class="form-row">
+                        <div class="form-col form-col-12">
+                            <button type="button" class="btn-register" onclick="register()">
+                                <i class="fas fa-user-plus me-2"></i>Create Student Account
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Login Link -->
+                    <div class="login-link">
+                        <p class="mb-0">Already have an account? <a href="login.html"><i class="fas fa-sign-in-alt me-1"></i>Login here</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="text-center mt-5">
+            <p class="footer-text">
+                <i class="fas fa-shield-alt"></i> Your information is secured with encryption
+            </p>
+            <p class="footer-text small">
+                <i class="fas fa-info-circle"></i> By registering, you agree to our terms of service
+            </p>
+            <p class="footer-text small mt-2">
+                © 2023 Mindanao State University - General Santos. All rights reserved.
+            </p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        // Password visibility toggle
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const icon = this.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+                this.setAttribute('aria-label', 'Hide password');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+                this.setAttribute('aria-label', 'Show password');
+            }
+        });
+        
+        // Real-time validation
+        document.getElementById('firstName').addEventListener('input', function() {
+            validateField(this, this.value.trim().length > 0, 'firstName');
+            updateProgress();
+        });
+        
+        document.getElementById('lastName').addEventListener('input', function() {
+            validateField(this, this.value.trim().length > 0, 'lastName');
+            updateProgress();
+        });
+        
+        document.getElementById('studentId').addEventListener('input', function() {
+            const sidRe = /^\d{4}-\d{4}$/;
+            const isValid = sidRe.test(this.value.trim());
+            validateField(this, isValid, 'studentId');
+            updateProgress();
+        });
+        
+        document.getElementById('email').addEventListener('input', function() {
+            const isValid = this.value.trim().endsWith('@msugensan.edu.ph');
+            validateField(this, isValid, 'email');
+            updateProgress();
+        });
+        
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            const hasMinLength = password.length >= 8;
+            const hasLetter = /[a-zA-Z]/.test(password);
+            const hasNumber = /[0-9]/.test(password);
+            const isValid = hasMinLength && hasLetter && hasNumber;
+            
+            validateField(this, isValid, 'password');
+            updatePasswordStrength(password);
+            updateProgress();
+            
+            // Update requirement indicators
+            updateRequirement('reqLength', hasMinLength);
+            updateRequirement('reqLetter', hasLetter);
+            updateRequirement('reqNumber', hasNumber);
+        });
+        
+        function updateRequirement(elementId, isMet) {
+            const element = document.getElementById(elementId);
+            if (isMet) {
+                element.classList.remove('unmet');
+                element.classList.add('met');
+                element.querySelector('i').className = 'fas fa-check-circle';
+            } else {
+                element.classList.remove('met');
+                element.classList.add('unmet');
+                element.querySelector('i').className = 'fas fa-circle';
+            }
+        }
+        
+        function validateField(field, isValid, fieldName) {
+            const validIcon = document.getElementById(fieldName + 'Valid');
+            const invalidIcon = document.getElementById(fieldName + 'Invalid');
+            
+            if (field.value.trim().length === 0) {
+                validIcon.style.display = 'none';
+                invalidIcon.style.display = 'none';
+                field.classList.remove('is-valid', 'is-invalid');
+            } else if (isValid) {
+                validIcon.style.display = 'block';
+                invalidIcon.style.display = 'none';
+                field.classList.add('is-valid');
+                field.classList.remove('is-invalid');
+            } else {
+                validIcon.style.display = 'none';
+                invalidIcon.style.display = 'block';
+                field.classList.add('is-invalid');
+                field.classList.remove('is-valid');
+            }
+        }
+        
+        function updatePasswordStrength(password) {
+            const strengthBar = document.getElementById('strengthBar');
+            const strengthText = document.getElementById('strengthText');
+            
+            let strength = 0;
+            let text = "None";
+            let color = "bg-danger";
+            
+            if (password.length >= 8) strength += 25;
+            if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength += 25;
+            if (/[0-9]/.test(password)) strength += 25;
+            if (/[^a-zA-Z0-9]/.test(password)) strength += 25;
+            
+            if (strength >= 75) {
+                text = "Strong";
+                color = "bg-success";
+            } else if (strength >= 50) {
+                text = "Medium";
+                color = "bg-warning";
+            } else if (strength >= 25) {
+                text = "Weak";
+                color = "bg-danger";
+            } else {
+                text = "None";
+                color = "bg-danger";
+            }
+            
+            strengthBar.style.width = strength + "%";
+            strengthBar.className = "progress-bar " + color;
+            strengthText.textContent = text;
+            strengthText.style.color = strength >= 50 ? "var(--success-green)" : 
+                                     strength >= 25 ? "var(--warning-orange)" : "var(--danger-red)";
+        }
+        
+        function updateProgress() {
+            const fields = [
+                document.getElementById('firstName'),
+                document.getElementById('lastName'),
+                document.getElementById('studentId'),
+                document.getElementById('email'),
+                document.getElementById('password')
+            ];
+            
+            let filledCount = 0;
+            fields.forEach(field => {
+                if (field.value.trim().length > 0) filledCount++;
+            });
+            
+            const progress = (filledCount / fields.length) * 100;
+            document.getElementById('formProgress').style.width = progress + "%";
+            document.getElementById('progressPercent').textContent = Math.round(progress) + "%";
+        }
+        
+        // Original register function (unchanged functionality)
+        async function register() {
+            const firstName = document.getElementById("firstName").value.trim();
+            const middleName = document.getElementById("middleName").value.trim();
+            const lastName = document.getElementById("lastName").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const studentId = document.getElementById("studentId").value.trim();
+
+            // Validation
+            let isValid = true;
+            let errorMessage = "";
+            
+            if (!firstName || !lastName) {
+                isValid = false;
+                errorMessage = "Please enter first and last name!";
+            } else if (!email.endsWith("@msugensan.edu.ph")) {
+                isValid = false;
+                errorMessage = "Only MSU Gensan students can register!";
+            } else {
+                const sidRe = /^\d{4}-\d{4}$/;
+                if (!sidRe.test(studentId)) {
+                    isValid = false;
+                    errorMessage = "Student ID must be in format 0000-0000";
+                }
+            }
+            
+            if (!isValid) {
+                showAlert(errorMessage, "danger");
+                return;
+            }
+            
+            // Show loading state
+            const registerBtn = document.querySelector('.btn-register');
+            const originalText = registerBtn.innerHTML;
+            registerBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Creating Account...';
+            registerBtn.disabled = true;
+            
+            // Call API
+            try {
+                const res = await api("/users/register", "POST", {
+                    first_name: firstName,
+                    middle_name: middleName,
+                    last_name: lastName,
+                    student_id: studentId,
+                    email,
+                    password,
+                    role: "student"
+                });
+
+                if (res.id) {
+                    showAlert("Registration successful! Redirecting to login page...", "success");
+                    setTimeout(() => {
+                        window.location.href = "login.html";
+                    }, 1500);
+                } else {
+                    showAlert("Registration failed: " + (res.error || JSON.stringify(res)), "danger");
+                    registerBtn.innerHTML = originalText;
+                    registerBtn.disabled = false;
+                }
+            } catch (error) {
+                showAlert("Network error: " + error.message, "danger");
+                registerBtn.innerHTML = originalText;
+                registerBtn.disabled = false;
+            }
+        }
+        
+        function showAlert(message, type) {
+            // Remove any existing alert
+            const existingAlert = document.querySelector('.alert');
+            if (existingAlert) existingAlert.remove();
+            
+            // Create new alert
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-custom alert-dismissible fade show`;
+            alertDiv.innerHTML = `
+                <div class="d-flex align-items-center">
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-triangle'} me-2"></i>
+                    <div>${message}</div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            // Insert after the card header
+            const cardHeader = document.querySelector('.card-header');
+            cardHeader.parentNode.insertBefore(alertDiv, cardHeader.nextSibling);
+            
+            // Auto dismiss after 5 seconds for success messages
+            if (type === 'success') {
+                setTimeout(() => {
+                    alertDiv.classList.remove('show');
+                    setTimeout(() => alertDiv.remove(), 150);
+                }, 5000);
+            }
+        }
+        
+        // Initialize form progress
+        updateProgress();
+        
+        // Add focus effects to form inputs
+        document.querySelectorAll('.form-control').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.classList.remove('focused');
+            });
+        });
+    </script>
+    <script src="auth.js"></script>
+</body>
+</html>

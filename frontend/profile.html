@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACADEQ Profile</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="profile-header">
+    <div class="profile-header-title">ACAD<span>EQ PROFILE</span></div>
+</div>
+
+<div class="profile-container">
+    <div class="profile-card">
+        <div class="profile-top">
+            <div class="back-button" onclick="goBackToDashboard()">
+                <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+            </div>
+
+            <div class="profile-avatar">
+                <img id="avatarImg" src="https://cdn-icons-png.flaticon.com/512/2940/2940653.png" alt="Profile avatar" />
+            </div>
+
+            <div class="profile-header-info">
+                <div class="profile-name-badge">
+                    <button class="change-profile-btn" onclick="triggerImageUpload()">
+                        <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                        Change Profile
+                    </button>
+                    <div class="profile-name-text" id="profileNameHeader">LOADING...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- === FORM === -->
+        <div class="profile-form">
+            <div class="form-row">
+                <div class="form-label">Email:</div>
+                <div class="form-input-wrapper">
+                    <input id="email" readonly>
+                    <svg class="edit-icon locked" viewBox="0 0 24 24">
+                        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-label">First Name:</div>
+                <div class="form-input-wrapper">
+                    <input id="firstName" readonly>
+                    <svg class="edit-icon" viewBox="0 0 24 24" onclick="enableEdit('firstName')">
+                        <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-label">Middle Name:</div>
+                <div class="form-input-wrapper">
+                    <input id="middleName" readonly>
+                    <svg class="edit-icon" viewBox="0 0 24 24" onclick="enableEdit('middleName')">
+                        <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-label">Last Name:</div>
+                <div class="form-input-wrapper">
+                    <input id="lastName" readonly>
+                    <svg class="edit-icon" viewBox="0 0 24 24" onclick="enableEdit('lastName')">
+                        <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-label">Role:</div>
+                <div class="form-input-wrapper">
+                    <input id="role" readonly>
+                    <svg class="edit-icon locked" viewBox="0 0 24 24">
+                        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-label">Status:</div>
+                <div class="form-input-wrapper">
+                    <input id="status" readonly>
+                    <svg class="edit-icon locked" viewBox="0 0 24 24">
+                        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-label">Account Created:</div>
+                <div class="form-input-wrapper">
+                    <input id="createdAt" readonly>
+                    <svg class="edit-icon locked" viewBox="0 0 24 24">
+                        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-label"></div>
+                <div class="form-input-wrapper">
+                    <button class="save-btn" onclick="saveAllChanges()">Save Changes</button>
+                </div>
+            </div>
+        </div>
+        <!-- END FORM -->
+    </div>
+    <!-- END profile-card -->
+</div>
+<!-- END profile-container -->
+
+<input type="file" id="imageUpload" accept="image/*" hidden onchange="handleImageUpload(event)">
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script>
+// Global variables
+let userData = {};
+let originalData = {};
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', async function() {
+    if (!isLoggedIn()) {
+        window.location.href = 'login.html';
+        return;
+    }
+    
+    await loadProfile();
+});
+
+// Load user profile
+async function loadProfile() {
+    try {
+        document.getElementById('profileNameHeader').textContent = 'LOADING...';
+        
+        const response = await apiAuth('/users/me');
+        
+        if (response && response.error) {
+            alert('Error: ' + getErrorMessage(response.error));
+            return;
+        }
+        
+        if (!response) {
+            alert('No response from server');
+            return;
+        }
+        
+        userData = response;
+        originalData = JSON.parse(JSON.stringify(response));
+        
+        updateProfileUI(response);
+        
+    } catch (error) {
+        console.error('Error:', error);
+        alert('Failed to load profile: ' + error.message);
+    }
+}
+
+// Update UI with profile data
+function updateProfileUI(data) {
+    const fullName = [data.first_name, data.middle_name || '', data.last_name]
+        .filter(Boolean)
+        .join(' ')
+        .toUpperCase();
+    
+    document.getElementById('profileNameHeader').textContent = fullName + "'S PROFILE";
+    document.getElementById('email').value = data.email || '';
+    document.getElementById('firstName').value = data.first_name || '';
+    document.getElementById('middleName').value = data.middle_name || '';
+    document.getElementById('lastName').value = data.last_name || '';
+    document.getElementById('role').value = (data.role || 'user').toUpperCase();
+    document.getElementById('status').value = data.is_active ? 'Active' : 'Inactive';
+    
+    if (data.created_at) {
+        const date = new Date(data.created_at);
+        document.getElementById('createdAt').value = date.toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric'
+        });
+    }
+}
+
+// Enable editing for a field
+function enableEdit(fieldId) {
+    const input = document.getElementById(fieldId);
+    const icon = input.nextElementSibling;
+    
+    if (input.readOnly) {
+        input.readOnly = false;
+        input.style.background = '#fff';
+        input.style.borderColor = '#4a6fa5';
+        input.style.boxShadow = '0 0 0 2px rgba(74, 111, 165, 0.1)';
+        
+        if (icon) {
+            icon.style.fill = '#4a6fa5';
+        }
+        
+        input.focus();
+    }
+}
+
+// Save all changes at once - FIXED VERSION
+async function saveAllChanges() {
+    // Get current values
+    const firstName = document.getElementById('firstName').value.trim();
+    const middleName = document.getElementById('middleName').value.trim();
+    const lastName = document.getElementById('lastName').value.trim();
+    
+    // Check if anything changed
+    if (firstName === originalData.first_name && 
+        middleName === (originalData.middle_name || '') && 
+        lastName === originalData.last_name) {
+        alert('No changes to save.');
+        return;
+    }
+    
+    // Validate
+    if (!firstName || firstName.length < 2) {
+        alert('First name must be at least 2 characters.');
+        return;
+    }
+    
+    if (!lastName || lastName.length < 2) {
+        alert('Last name must be at least 2 characters.');
+        return;
+    }
+    
+    // Create update object - send ALL fields that the backend expects
+    const updates = {
+        first_name: firstName,
+        last_name: lastName
+    };
+    
+    // Add middle name (can be empty string)
+    updates.middle_name = middleName;
+    
+    // IMPORTANT: Check what fields your UserUpdate model requires
+    // If student_id is required, include it
+    if (originalData.student_id !== undefined) {
+        updates.student_id = originalData.student_id || null;
+    }
+    
+    console.log('Sending updates:', updates);
+    
+    try {
+        // Try sending as JSON
+        const response = await apiAuth('/users/me', 'PATCH', updates);
+        
+        console.log('Response:', response);
+        
+        if (response && response.error) {
+            // If JSON fails, try sending as FormData
+            console.log('JSON failed, trying FormData...');
+            await tryFormDataUpdate(firstName, middleName, lastName);
+            return;
+        }
+        
+        if (!response) {
+            alert('No response from server');
+            return;
+        }
+        
+        // Success!
+        userData = response;
+        originalData = JSON.parse(JSON.stringify(response));
+        updateProfileUI(response);
+        resetAllFields();
+        alert('✅ Profile updated successfully!');
+        
+    } catch (error) {
+        console.error('Error:', error);
+        alert('❌ Failed to save: ' + error.message);
+        updateProfileUI(originalData);
+        resetAllFields();
+    }
+}
+
+// Alternative method using FormData
+async function tryFormDataUpdate(firstName, middleName, lastName) {
+    try {
+        const formData = new FormData();
+        formData.append('first_name', firstName);
+        formData.append('last_name', lastName);
+        if (middleName) formData.append('middle_name', middleName);
+        
+        const token = localStorage.getItem('token');
+        const response = await fetch('http://127.0.0.1:8000/users/me', {
+            method: 'PATCH',
+            headers: {
+                'Authorization': `Bearer ${token}`
+                // Don't set Content-Type for FormData, browser does it automatically
+            },
+            body: formData
+        });
+        
+        if (!response.ok) {
+            const error = await response.json();
+            throw new Error(error.detail || 'Update failed');
+        }
+        
+        const data = await response.json();
+        
+        // Success!
+        userData = data;
+        originalData = JSON.parse(JSON.stringify(data));
+        updateProfileUI(data);
+        resetAllFields();
+        alert('✅ Profile updated successfully!');
+        
+    } catch (error) {
+        throw error;
+    }
+}
+
+// Reset all fields to read-only
+function resetAllFields() {
+    ['firstName', 'middleName', 'lastName'].forEach(fieldId => {
+        const input = document.getElementById(fieldId);
+        const icon = input.nextElementSibling;
+        
+        input.readOnly = true;
+        input.style.background = '#f5f5f5';
+        input.style.borderColor = '#ddd';
+        input.style.boxShadow = 'none';
+        
+        if (icon) {
+            icon.style.fill = '#666';
+        }
+    });
+}
+
+// Get error message from various formats
+function getErrorMessage(error) {
+    if (typeof error === 'string') return error;
+    
+    if (Array.isArray(error)) {
+        return error.map(item => {
+            if (typeof item === 'string') return item;
+            if (item && item.msg) return item.msg;
+            if (item && item.message) return item.message;
+            return String(item);
+        }).join(', ');
+    }
+    
+    if (error && typeof error === 'object') {
+        if (error.detail) {
+            if (typeof error.detail === 'string') return error.detail;
+            if (Array.isArray(error.detail)) {
+                return error.detail.map(err => err.msg || err).join(', ');
+            }
+            return String(error.detail);
+        }
+        if (error.message) return error.message;
+        if (error.error) return error.error;
+        return JSON.stringify(error);
+    }
+    
+    return 'Unknown error';
+}
+
+// Profile picture upload
+function triggerImageUpload() {
+    document.getElementById('imageUpload').click();
+}
+
+function handleImageUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    
+    if (!file.type.startsWith('image/')) {
+        alert('Please select an image file');
+        return;
+    }
+    
+    if (file.size > 5 * 1024 * 1024) {
+        alert('File size must be less than 5MB');
+        return;
+    }
+    
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        document.getElementById('avatarImg').src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+}
+
+// Navigation - FIXED VERSION
+function goBackToDashboard() {
+    // Use the userData from profile load (most accurate)
+    if (userData && userData.role) {
+        const role = userData.role.toLowerCase();
+        console.log('Using role from profile data:', role);
+        
+        if (role === 'manager') {
+            window.location.href = 'manager.html';
+        } else if (role === 'staff') {
+            window.location.href = 'staff.html';
+        } else if (role === 'student') {
+            window.location.href = 'student.html';
+        } else {
+            window.location.href = 'login.html';
+        }
+        return;
+    }
+    
+    // Fallback to localStorage
+    const role = localStorage.getItem('userRole') || 
+                 localStorage.getItem('role') || 
+                 'student';
+    
+    console.log('Using role from localStorage:', role);
+    
+    if (role.toLowerCase() === 'manager') {
+        window.location.href = 'manager.html';
+    } else if (role.toLowerCase() === 'staff') {
+        window.location.href = 'staff.html';
+    } else if (role.toLowerCase() === 'student') {
+        window.location.href = 'student.html';
+    } else {
+        // Default to login if we can't determine
+        window.location.href = 'login.html';
+    }
+}
+</script>
+</body>
+</html>

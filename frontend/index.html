@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcadEq - Academic Equipment Rental</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar-custom">
+        <a href="/" class="logo">ACAD<span>EQ</span></a>
+        
+        <div class="search-bar">
+            <input type="text" placeholder="Search for equipment...">
+        </div>
+
+        <div class="auth-cart-section">
+            <div class="cart-icon" onclick="window.location.href='cart.html'">
+                🛒
+            </div>
+            <div class="auth-buttons">
+                <a href="register.html">Sign Up</a>
+                <a href="login.html">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">GEAR UP FOR SUCCESS</h1>
+            <div class="hero-subtitle">Academic Needs, Fully Equipped.</div>
+            <button class="rent-button" onclick="window.location.href='login.html'">Rent</button>
+        </div>
+    </section>
+
+    <!-- Equipment Carousel -->
+    <section class="equipment-section">
+        <div class="carousel-container">
+            <div class="carousel-nav left" onclick="scrollCarousel('left')">‹</div>
+            <div class="carousel-nav right" onclick="scrollCarousel('right')">›</div>
+            
+            <div class="equipment-carousel" id="equipmentCarousel">
+                <!-- Equipment cards will be loaded via API -->
+            </div>
+        </div>
+    </section>
+
+    <script src="js/api.js"></script>
+    <script>
+        const API_BASE = "http://127.0.0.1:8000";
+        const PLACEHOLDER_IMAGE = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"%3E%3Crect fill="%23f8f9fa" width="200" height="200"/%3E%3Ctext x="50%" y="50%" font-family="Arial" font-size="14" fill="%236c757d" text-anchor="middle" dy=".3em"%3ENo Image%3C/text%3E%3C/svg%3E';
+
+        async function loadEquipment() {
+            const carousel = document.getElementById('equipmentCarousel');
+            
+            // Show loading state
+            carousel.innerHTML = `
+                <div style="display: flex; align-items: center; justify-content: center; width: 100%; padding: 40px;">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            `;
+            
+            try {
+                // Load equipment from API
+                const data = await api("/equipment", "GET");
+                
+                if (data && !data.error && data.length > 0) {
+                    carousel.innerHTML = data.map(item => {
+                        // Get the first image URL if available
+                        let imageUrl = PLACEHOLDER_IMAGE;
+                        
+                        if (item.image_urls && item.image_urls.length > 0) {
+                            // Use the first image from the array
+                            imageUrl = API_BASE + item.image_urls[0];
+                        } else if (item.image_url) {
+                            // Fallback to single image_url field
+                            imageUrl = API_BASE + item.image_url;
+                        }
+                        
+                        // Calculate availability status
+                        const availableCount = item.available_count || 0;
+                        const statusClass = availableCount > 0 ? 'available' : 'unavailable';
+                        const statusText = availableCount > 0 ? 
+                            `${availableCount} available` : 'Out of stock';
+                        
+                        // Get category or default
+                        const category = item.category || 'General';
+                        
+                        return `
+                            <div class="equipment-card" onclick="viewEquipment('${item.id}')">
+                                <div class="equipment-image-container">
+                                    <img src="${imageUrl}" 
+                                         class="equipment-image" 
+                                         alt="${item.name}"
+                                         loading="lazy"
+                                         onerror="this.onerror=null; this.src='${PLACEHOLDER_IMAGE}';">
+                                    <div class="equipment-status ${statusClass}">${statusText}</div>
+                                </div>
+                                <div class="equipment-info">
+                                    <div class="equipment-title">${item.name}</div>
+                                    <div class="equipment-meta">
+                                        <span class="equipment-price">₱${item.price_php ? item.price_php.toFixed(2) : '0.00'}/day</span>
+                                        <span class="equipment-category">${category}</span>
+                                    </div>
+                                    ${item.description ? `<div class="equipment-description">${item.description.substring(0, 60)}${item.description.length > 60 ? '...' : ''}</div>` : ''}
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                } else {
+                    // Show message if no equipment found
+                    carousel.innerHTML = `
+                        <div class="no-equipment" style="text-align: center; padding: 40px; width: 100%;">
+                            <p style="color: #6c757d; margin-bottom: 20px;">No equipment available at the moment.</p>
+                            <button class="btn btn-primary" onclick="window.location.href='login.html'">Login to Add Equipment</button>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error("Error loading equipment:", error);
+                carousel.innerHTML = `
+                    <div class="error-loading" style="text-align: center; padding: 40px; width: 100%;">
+                        <p style="color: #dc3545; margin-bottom: 20px;">Error loading equipment. Please try again later.</p>
+                        <button class="btn btn-secondary" onclick="loadEquipment()">Retry</button>
+                    </div>
+                `;
+            }
+        }
+
+        function scrollCarousel(direction) {
+            const carousel = document.getElementById('equipmentCarousel');
+            const scrollAmount = 350;
+            
+            if (direction === 'left') {
+                carousel.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            } else {
+                carousel.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            }
+        }
+
+        function viewEquipment(id) {
+            window.location.href = `equipment-detail.html?id=${id}`;
+        }
+
+        // Load equipment on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadEquipment();
+            
+            // Auto-scroll carousel every 10 seconds if user is not interacting
+            let autoScrollInterval;
+            let isUserInteracting = false;
+            
+            function startAutoScroll() {
+                autoScrollInterval = setInterval(() => {
+                    if (!isUserInteracting) {
+                        scrollCarousel('right');
+                    }
+                }, 10000); // 10 seconds
+            }
+            
+            function stopAutoScroll() {
+                clearInterval(autoScrollInterval);
+            }
+            
+            // Start auto-scroll
+            startAutoScroll();
+            
+            // Detect user interaction
+            const carousel = document.getElementById('equipmentCarousel');
+            if (carousel) {
+                carousel.addEventListener('mouseenter', () => {
+                    isUserInteracting = true;
+                    stopAutoScroll();
+                });
+                
+                carousel.addEventListener('mouseleave', () => {
+                    isUserInteracting = false;
+                    startAutoScroll();
+                });
+                
+                carousel.addEventListener('touchstart', () => {
+                    isUserInteracting = true;
+                    stopAutoScroll();
+                });
+                
+                carousel.addEventListener('touchend', () => {
+                    setTimeout(() => {
+                        isUserInteracting = false;
+                        startAutoScroll();
+                    }, 5000);
+                });
+            }
+        });
+    </script>
+    <script src="auth.js"></script>
+    
+    <!-- Optional inline CSS for the new elements -->
+    <style>
+        .equipment-image-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            border-radius: 8px 8px 0 0;
+            background-color: #f8f9fa;
+        }
+
+        .equipment-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+            background-color: #f8f9fa;
+        }
+
+        .equipment-card:hover .equipment-image {
+            transform: scale(1.05);
+        }
+
+        .equipment-status {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            z-index: 10;
+        }
+
+        .equipment-status.available {
+            background-color: #28a745;
+        }
+
+        .equipment-status.unavailable {
+            background-color: #dc3545;
+        }
+
+        .equipment-info {
+            padding: 15px;
+            background-color: white;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .equipment-title {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: #333;
+            line-height: 1.3;
+        }
+
+        .equipment-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .equipment-price {
+            color: #e44d26;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .equipment-category {
+            color: #6c757d;
+            font-size: 13px;
+            background-color: #f8f9fa;
+            padding: 2px 8px;
+            border-radius: 12px;
+        }
+
+        .equipment-description {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.4;
+            margin-top: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Equipment card styling */
+        .equipment-card {
+            min-width: 280px;
+            max-width: 280px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin: 10px;
+            background-color: white;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .equipment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</body>
+</html>

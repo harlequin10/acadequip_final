@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ACADEQ EQUIPMENT MANAGEMENT</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <style>
+        :root {
+            --orange: #FF7F2A;
+            --light-orange: #FFF3E0;
+            --blue: #1a2980;
+            --teal: #26d0ce;
+        }
+
+        body {
+            background: linear-gradient(180deg, var(--light-orange) 0%, #FFF 100%);
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+
+        .header {
+            background: white;
+            padding: 20px 40px;
+            border-bottom: 3px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .acad { color: var(--orange); }
+        .eq { color: #666; }
+
+        .profile-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            background: rgba(255, 127, 42, 0.1);
+            padding: 8px 15px;
+            border-radius: 25px;
+        }
+
+        .profile-name {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .profile-icon img {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 2px solid var(--orange);
+        }
+
+        .content-area {
+            background: white;
+            border: 2px solid #ddd;
+            border-top: none;
+            min-height: 500px;
+            padding: 30px;
+            margin: 0 20px 20px;
+        }
+
+        .btn-create { 
+            background: linear-gradient(135deg, var(--blue), var(--teal));
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 20px 20px 0;
+        }
+        
+        .btn-create:hover {
+            background: linear-gradient(135deg, #0d1a6b, #1cb9b7);
+        }
+        
+        .btn-back { 
+            background: #6c757d;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-back:hover {
+            background: #5a6268;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            margin: 20px 20px 0;
+        }
+
+        .equipment-card {
+            border: 2px solid #ddd;
+            border-radius: 15px;
+            padding: 20px;
+            width: 350px;
+            display: inline-block;
+            vertical-align: top;
+            margin: 10px;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .equipment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .image-slider-container {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            position: relative;
+        }
+
+        .swiper {
+            width: 100%;
+            height: 100%;
+        }
+
+        .swiper-slide {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .no-image-slide {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #ccc;
+        }
+
+        .image-counter {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            z-index: 10;
+        }
+
+        .swiper-button-next, .swiper-button-prev {
+            color: var(--orange);
+            background: rgba(255,255,255,0.8);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+        }
+
+        .swiper-button-next:after, .swiper-button-prev:after {
+            font-size: 14px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 12px;
+        }
+
+        .info-label {
+            color: #FF5722;
+            font-weight: 600;
+        }
+
+        .info-value {
+            color: #666;
+            text-align: right;
+            max-width: 180px;
+            word-break: break-word;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        button {
+            flex: 1;
+            border-radius: 25px;
+            padding: 8px 15px;
+            border: none;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .btn-edit { 
+            background: var(--orange);
+        }
+        .btn-edit:hover {
+            background: #E56A00;
+        }
+        
+        .btn-delete { 
+            background: #F44336;
+        }
+        .btn-delete:hover {
+            background: #D32F2F;
+        }
+        
+        .btn-inventory { 
+            background: #2196F3;
+        }
+        .btn-inventory:hover {
+            background: #1976D2;
+        }
+        
+        .no-data {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #999;
+        }
+        
+        .error {
+            text-align: center;
+            padding: 50px;
+            color: #F44336;
+        }
+        
+        .badge {
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+        
+        .badge-good {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .badge-warning {
+            background: #FF9800;
+            color: white;
+        }
+        
+        .badge-broken {
+            background: #F44336;
+            color: white;
+        }
+        
+        .badge-maintenance {
+            background: #2196F3;
+            color: white;
+        }
+        
+        .search-box {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            padding: 8px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 300px;
+        }
+        
+        .search-box input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 14px;
+        }
+        
+        .search-box i {
+            color: #666;
+        }
+        
+        /* Modal styling */
+        .modal-body .form-label {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+            display: block;
+        }
+        
+        .modal-body .form-control, 
+        .modal-body .form-select {
+            margin-bottom: 15px;
+            display: block;
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        .modal-body .form-control:focus,
+        .modal-body .form-select:focus {
+            border-color: var(--orange);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 127, 42, 0.2);
+        }
+        
+        .text-muted {
+            font-size: 12px;
+            color: #666;
+            display: block;
+        }
+        
+        .stats-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-card {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 15px;
+            padding: 20px;
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--orange);
+            margin: 10px 0;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .availability-bar {
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+        
+        .availability-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #4CAF50, #8BC34A);
+            border-radius: 5px;
+            transition: width 0.3s ease;
+        }
+        
+        .category-filter {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .category-btn {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 20px;
+            padding: 8px 20px;
+            font-size: 14px;
+            cursor: pointer;
+            color: #666;
+            transition: all 0.3s;
+        }
+        
+        .category-btn:hover {
+            background: #f8f9fa;
+        }
+        
+        .category-btn.active {
+            background: var(--orange);
+            color: white;
+            border-color: var(--orange);
+        }
+        
+        /* Image upload and preview styles */
+        .image-preview-container {
+            margin-bottom: 20px;
+        }
+        
+        .image-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .image-preview-item {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid #ddd;
+        }
+        
+        .image-preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .remove-image-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(244, 67, 54, 0.9);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .remove-image-btn:hover {
+            background: #D32F2F;
+        }
+        
+        .file-input-container {
+            margin-bottom: 15px;
+        }
+        
+        .file-input {
+            width: 100%;
+            padding: 8px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+        }
+        
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .checkbox-container input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+        }
+        
+        .empty-preview {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100px;
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            color: #999;
+            font-size: 14px;
+        }
+        
+        .image-upload-hint {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1><span class="acad">ACAD</span><span class="eq">EQ EQUIPMENT MANAGEMENT</span></h1>
+    <div style="display: flex; align-items: center; gap: 20px;">
+        <div class="profile-container" onclick="window.location.href='profile.html'">
+            <div class="profile-name" id="profileName">MANAGER</div>
+            <div class="profile-icon">
+                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Manager">
+            </div>
+        </div>
+        <button class="btn-back" onclick="logout()">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </button>
+    </div>
+</div>
+
+<!-- Header Actions -->
+<div class="header-actions">
+    <button class="btn-back" onclick="window.location.href='manager.html'">
+        <i class="bi bi-arrow-left"></i> Back to Dashboard
+    </button>
+    <button class="btn-create" onclick="openCreateModal()">
+        <i class="bi bi-plus-circle"></i> Add Equipment
+    </button>
+    <div class="search-box">
+        <i class="bi bi-search"></i>
+        <input type="text" id="searchEquipment" placeholder="Search equipment...">
+    </div>
+</div>
+
+<!-- Content Area -->
+<div class="content-area">
+    <!-- Statistics -->
+    <div id="statsSection" style="display: none;">
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-label">Total Equipment</div>
+                <div class="stat-value" id="totalEquipment">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Available Now</div>
+                <div class="stat-value" id="availableEquipment">0</div>
+                <div class="availability-bar">
+                    <div class="availability-fill" id="availabilityFill"></div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Value</div>
+                <div class="stat-value">₱<span id="totalValue">0</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Categories</div>
+                <div class="stat-value" id="totalCategories">0</div>
+            </div>
+        </div>
+        
+        <!-- Category Filters -->
+        <div class="category-filter" id="categoryFilter"></div>
+    </div>
+    
+    <!-- Loading -->
+    <div id="loading" class="text-center py-5">
+        <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="text-muted mt-3">Loading equipment...</p>
+    </div>
+    
+    <!-- Equipment Cards -->
+    <div id="equipmentCards"></div>
+    
+    <!-- Empty State -->
+    <div id="emptyEquipment" class="no-data" style="display: none;">
+        <div style="font-size: 64px; margin-bottom: 20px; opacity: 0.3;">
+            <i class="bi bi-tools"></i>
+        </div>
+        <h4 class="text-muted mb-3">No Equipment Found</h4>
+        <p class="text-muted mb-4">No equipment items in the inventory yet.</p>
+        <button class="btn-create" onclick="openCreateModal()">
+            <i class="bi bi-plus-circle"></i> Add First Equipment
+        </button>
+    </div>
+</div>
+
+<!-- CREATE EQUIPMENT MODAL -->
+<div class="modal fade" id="createEquipmentModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-plus-circle"></i> Add New Equipment</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="createEquipmentForm">
+                    <!-- Multiple Images Preview -->
+                    <div class="image-preview-container">
+                        <label class="form-label">Equipment Images (Multiple)</label>
+                        <div class="image-preview-grid" id="createImagePreviewGrid">
+                            <div class="empty-preview">
+                                <i class="bi bi-images"></i> No images selected
+                            </div>
+                        </div>
+                        <div class="image-upload-hint">
+                            <i class="bi bi-info-circle"></i>
+                            <span>You can select multiple images at once (Ctrl+Click or Shift+Click)</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Multiple Image Upload -->
+                    <div class="file-input-container">
+                        <input type="file" id="createImages" class="form-control" accept="image/*" multiple>
+                        <small class="text-muted">Upload equipment photos (JPG, PNG, GIF, max 5MB each)</small>
+                    </div>
+                    
+                    <div class="row mt-3">
+                        <div class="col-md-8">
+                            <label class="form-label">Equipment Name *</label>
+                            <input type="text" id="createName" class="form-control" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Category *</label>
+                            <input type="text" id="createCategory" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-12">
+                            <label class="form-label">Description</label>
+                            <textarea id="createDescription" class="form-control" rows="3" placeholder="Optional description"></textarea>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Total Quantity *</label>
+                            <input type="number" id="createTotalCount" class="form-control" min="1" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Price (PHP) *</label>
+                            <input type="number" id="createPrice" class="form-control" min="0" step="0.01" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Status *</label>
+                            <select id="createStatus" class="form-control" required>
+                                <option value="good">Good</option>
+                                <option value="warning">Warning</option>
+                                <option value="maintenance">Maintenance</option>
+                                <option value="broken">Broken</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <small class="text-muted">* Required fields. Available count will be set equal to total quantity.</small>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle"></i> Cancel
+                </button>
+                <button type="button" class="btn btn-primary" onclick="createEquipment()">
+                    <i class="bi bi-check-circle"></i> Add Equipment
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- EDIT EQUIPMENT MODAL -->
+<div class="modal fade" id="editEquipmentModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-pencil"></i> Edit Equipment</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editEquipmentForm">
+                    <input type="hidden" id="editEquipmentId">
+                    
+                    <!-- Existing Images Preview -->
+                    <div class="image-preview-container">
+                        <label class="form-label">Current Images</label>
+                        <div class="image-preview-grid" id="editImagePreviewGrid">
+                            <div class="empty-preview">
+                                <i class="bi bi-images"></i> No images
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Keep Existing Images Option -->
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="keepExistingImages" checked>
+                        <label for="keepExistingImages">Keep existing images</label>
+                    </div>
+                    
+                    <!-- New Image Upload -->
+                    <div class="file-input-container">
+                        <label class="form-label">Add More Images</label>
+                        <input type="file" id="editImages" class="form-control" accept="image/*" multiple>
+                        <small class="text-muted">Add more photos to this equipment</small>
+                    </div>
+                    
+                    <div class="row mt-3">
+                        <div class="col-md-8">
+                            <label class="form-label">Equipment Name</label>
+                            <input type="text" id="editName" class="form-control">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Category</label>
+                            <input type="text" id="editCategory" class="form-control">
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-12">
+                            <label class="form-label">Description</label>
+                            <textarea id="editDescription" class="form-control" rows="3"></textarea>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Total Quantity</label>
+                            <input type="number" id="editTotalCount" class="form-control" min="1">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Price (PHP)</label>
+                            <input type="number" id="editPrice" class="form-control" min="0" step="0.01">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Status</label>
+                            <select id="editStatus" class="form-control">
+                                <option value="good">Good</option>
+                                <option value="warning">Warning</option>
+                                <option value="maintenance">Maintenance</option>
+                                <option value="broken">Broken</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle"></i> Cancel
+                </button>
+                <button type="button" class="btn btn-primary" onclick="saveEquipmentEdits()">
+                    <i class="bi bi-check-circle"></i> Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- UPDATE INVENTORY MODAL -->
+<div class="modal fade" id="inventoryModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-box-arrow-in-down"></i> Update Inventory</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="inventoryForm">
+                    <input type="hidden" id="inventoryEquipmentId">
+                    <div class="mb-3">
+                        <label class="form-label">Available Count</label>
+                        <input type="number" id="inventoryAvailableCount" class="form-control" min="0">
+                        <small class="text-muted">Current available quantity</small>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Status</label>
+                        <select id="inventoryStatus" class="form-control">
+                            <option value="good">Good</option>
+                            <option value="warning">Warning</option>
+                            <option value="maintenance">Maintenance</option>
+                            <option value="broken">Broken</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle"></i> Cancel
+                </button>
+                <button type="button" class="btn btn-primary" onclick="saveInventoryUpdate()">
+                    <i class="bi bi-check-circle"></i> Update
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+// ================= GLOBAL VARIABLES =================
+let allEquipment = [];
+let categories = new Set();
+let currentCategory = 'all';
+let editModal = null;
+let inventoryModal = null;
+let createModal = null;
+let selectedImagesForCreate = [];
+let selectedImagesForEdit = [];
+let existingImagesForEdit = [];
+
+// ================= INITIALIZATION =================
+document.addEventListener("DOMContentLoaded", async () => {
+    console.log("Equipment Management Page Loaded");
+    
+    // Check authentication
+    const token = localStorage.getItem("token");
+    const role = localStorage.getItem("role");
+    
+    if (!token) {
+        alert("Please login first");
+        window.location.href = "login.html";
+        return;
+    }
+    
+    // Display user name
+    const userName = localStorage.getItem("userName") || "User";
+    const userRole = localStorage.getItem("role") || "user";
+    document.getElementById("profileName").textContent = `${userName} (${userRole.toUpperCase()})`;
+    
+    // Initialize modals
+    editModal = new bootstrap.Modal(document.getElementById('editEquipmentModal'));
+    inventoryModal = new bootstrap.Modal(document.getElementById('inventoryModal'));
+    createModal = new bootstrap.Modal(document.getElementById('createEquipmentModal'));
+    
+    // Setup image preview for create modal
+    document.getElementById('createImages').addEventListener('change', function(e) {
+        previewMultipleImages(e.target.files, 'createImagePreviewGrid', selectedImagesForCreate);
+    });
+    
+    // Setup image preview for edit modal
+    document.getElementById('editImages').addEventListener('change', function(e) {
+        previewMultipleImages(e.target.files, 'editImagePreviewGrid', selectedImagesForEdit);
+    });
+    
+    // Setup search
+    document.getElementById("searchEquipment").addEventListener("input", filterEquipment);
+    
+    // Load equipment data
+    await loadEquipment();
+});
+
+// ================= IMAGE PREVIEW FUNCTIONS =================
+function previewMultipleImages(files, previewId, imagesArray) {
+    const previewGrid = document.getElementById(previewId);
+    imagesArray.length = 0; // Clear array
+    
+    if (files && files.length > 0) {
+        previewGrid.innerHTML = '';
+        
+        for (let i = 0; i < files.length; i++) {
+            const file = files[i];
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                const imgContainer = document.createElement('div');
+                imgContainer.className = 'image-preview-item';
+                imgContainer.innerHTML = `
+                    <img src="${e.target.result}" alt="Preview ${i+1}">
+                    <button type="button" class="remove-image-btn" onclick="removeImagePreview(${i}, '${previewId}')">
+                        <i class="bi bi-x"></i>
+                    </button>
+                `;
+                previewGrid.appendChild(imgContainer);
+            };
+            
+            reader.readAsDataURL(file);
+            imagesArray.push(file);
+        }
+    } else {
+        previewGrid.innerHTML = '<div class="empty-preview"><i class="bi bi-images"></i> No images selected</div>';
+    }
+}
+
+function removeImagePreview(index, previewId) {
+    const previewGrid = document.getElementById(previewId);
+    const imagesArray = previewId === 'createImagePreviewGrid' ? selectedImagesForCreate : selectedImagesForEdit;
+    
+    // Remove from array
+    imagesArray.splice(index, 0);
+    
+    // Re-render preview
+    previewGrid.innerHTML = '';
+    
+    if (imagesArray.length > 0) {
+        // Create new DataTransfer object and re-add remaining files
+        const dataTransfer = new DataTransfer();
+        imagesArray.forEach(file => dataTransfer.items.add(file));
+        
+        // Update file input
+        const fileInput = previewId === 'createImagePreviewGrid' ? 
+            document.getElementById('createImages') : document.getElementById('editImages');
+        fileInput.files = dataTransfer.files;
+        
+        // Re-render preview
+        for (let i = 0; i < imagesArray.length; i++) {
+            const file = imagesArray[i];
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                const imgContainer = document.createElement('div');
+                imgContainer.className = 'image-preview-item';
+                imgContainer.innerHTML = `
+                    <img src="${e.target.result}" alt="Preview ${i+1}">
+                    <button type="button" class="remove-image-btn" onclick="removeImagePreview(${i}, '${previewId}')">
+                        <i class="bi bi-x"></i>
+                    </button>
+                `;
+                previewGrid.appendChild(imgContainer);
+            };
+            
+            reader.readAsDataURL(file);
+        }
+    } else {
+        previewGrid.innerHTML = '<div class="empty-preview"><i class="bi bi-images"></i> No images selected</div>';
+        // Clear file input
+        const fileInput = previewId === 'createImagePreviewGrid' ? 
+            document.getElementById('createImages') : document.getElementById('editImages');
+        fileInput.value = '';
+    }
+}
+
+function previewExistingImages(imageUrls, previewId) {
+    const previewGrid = document.getElementById(previewId);
+    previewGrid.innerHTML = '';
+    
+    if (imageUrls && imageUrls.length > 0) {
+        imageUrls.forEach((url, index) => {
+            let fullUrl = url;
+            if (!fullUrl.startsWith('http')) {
+                fullUrl = `http://127.0.0.1:8000${fullUrl}`;
+            }
+            
+            const imgContainer = document.createElement('div');
+            imgContainer.className = 'image-preview-item';
+            imgContainer.innerHTML = `
+                <img src="${fullUrl}" alt="Existing Image ${index+1}" 
+                     onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI2Y4ZjlmYSIvPjx0ZXh0IHg9IjUwIiB5PSI1MCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjY2NjIj5JbWFnZTwvdGV4dD48L3N2Zz4='">
+                <button type="button" class="remove-image-btn" onclick="removeExistingImage(${index}, '${previewId}')">
+                    <i class="bi bi-x"></i>
+                </button>
+            `;
+            previewGrid.appendChild(imgContainer);
+        });
+    } else {
+        previewGrid.innerHTML = '<div class="empty-preview"><i class="bi bi-images"></i> No images</div>';
+    }
+}
+
+function removeExistingImage(index, previewId) {
+    existingImagesForEdit.splice(index, 1);
+    previewExistingImages(existingImagesForEdit, previewId);
+}
+
+// ================= API HELPER =================
+async function apiCall(endpoint, method = "GET", body = null, isFormData = false) {
+    const token = localStorage.getItem("token");
+    
+    const options = {
+        method: method,
+        headers: {
+            "Authorization": `Bearer ${token}`
+        }
+    };
+    
+    if (body && !isFormData) {
+        options.headers["Content-Type"] = "application/json";
+        options.body = JSON.stringify(body);
+    } else if (body && isFormData) {
+        options.body = body;
+    }
+    
+    try {
+        console.log(`API ${method} ${endpoint}`);
+        const response = await fetch(`http://127.0.0.1:8000${endpoint}`, options);
+        
+        if (response.status === 401) {
+            localStorage.clear();
+            window.location.href = "login.html";
+            return { error: "Session expired" };
+        }
+        
+        const data = await response.json();
+        
+        if (!response.ok) {
+            return { error: data.detail || data.message || `Error ${response.status}` };
+        }
+        
+        return data;
+        
+    } catch (error) {
+        console.error("Network error:", error);
+        return { error: "Network error. Please check your connection." };
+    }
+}
+
+// ================= LOAD EQUIPMENT =================
+async function loadEquipment() {
+    const loadingDiv = document.getElementById('loading');
+    const statsSection = document.getElementById('statsSection');
+    const emptyDiv = document.getElementById('emptyEquipment');
+    const cardsDiv = document.getElementById('equipmentCards');
+    
+    loadingDiv.style.display = 'block';
+    statsSection.style.display = 'none';
+    emptyDiv.style.display = 'none';
+    cardsDiv.innerHTML = '';
+    
+    try {
+        // Load equipment
+        const res = await apiCall("/equipment/");
+        
+        if (res && res.error) {
+            cardsDiv.innerHTML = `<div class="error">${res.error}</div>`;
+            loadingDiv.style.display = 'none';
+            return;
+        }
+        
+        if (!Array.isArray(res)) {
+            cardsDiv.innerHTML = '<div class="error">Invalid response from server</div>';
+            loadingDiv.style.display = 'none';
+            return;
+        }
+        
+        allEquipment = res;
+        console.log(`Loaded ${allEquipment.length} equipment items`);
+        
+        // Extract categories
+        categories = new Set();
+        allEquipment.forEach(equip => {
+            if (equip.category) {
+                categories.add(equip.category);
+            }
+        });
+        
+        // Update statistics
+        updateStatistics();
+        
+        // Update category filter
+        updateCategoryFilter();
+        
+        // Show current view
+        if (allEquipment.length === 0) {
+            loadingDiv.style.display = 'none';
+            emptyDiv.style.display = 'block';
+        } else {
+            loadingDiv.style.display = 'none';
+            statsSection.style.display = 'block';
+            renderEquipment(allEquipment);
+        }
+        
+    } catch (error) {
+        console.error("Error loading equipment:", error);
+        loadingDiv.style.display = 'none';
+        cardsDiv.innerHTML = '<div class="error">Failed to load equipment</div>';
+    }
+}
+
+// ================= UPDATE STATISTICS =================
+function updateStatistics() {
+    let totalEquipment = allEquipment.length;
+    let totalAvailable = 0;
+    let totalValue = 0;
+    let totalCategories = categories.size;
+    
+    allEquipment.forEach(equip => {
+        totalAvailable += equip.available_count || 0;
+        totalValue += (equip.price_php || 0) * (equip.total_count || 0);
+    });
+    
+    document.getElementById('totalEquipment').textContent = totalEquipment;
+    document.getElementById('availableEquipment').textContent = totalAvailable;
+    document.getElementById('totalValue').textContent = totalValue.toFixed(2);
+    document.getElementById('totalCategories').textContent = totalCategories;
+    
+    // Calculate availability percentage
+    let totalItems = allEquipment.reduce((sum, equip) => sum + (equip.total_count || 0), 0);
+    let availabilityPercentage = totalItems > 0 ? (totalAvailable / totalItems) * 100 : 0;
+    document.getElementById('availabilityFill').style.width = `${availabilityPercentage}%`;
+}
+
+// ================= UPDATE CATEGORY FILTER =================
+function updateCategoryFilter() {
+    const filterDiv = document.getElementById('categoryFilter');
+    filterDiv.innerHTML = '';
+    
+    // Add "All" category
+    const allBtn = document.createElement('button');
+    allBtn.type = 'button';
+    allBtn.className = `category-btn ${currentCategory === 'all' ? 'active' : ''}`;
+    allBtn.textContent = 'All Equipment';
+    allBtn.onclick = () => setCategory('all');
+    filterDiv.appendChild(allBtn);
+    
+    // Add each category
+    categories.forEach(category => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `category-btn ${currentCategory === category ? 'active' : ''}`;
+        btn.textContent = category;
+        btn.onclick = () => setCategory(category);
+        filterDiv.appendChild(btn);
+    });
+}
+
+function setCategory(category) {
+    currentCategory = category;
+    updateCategoryFilter();
+    filterEquipment();
+}
+
+// ================= RENDER EQUIPMENT =================
+function renderEquipment(equipmentList) {
+    const cardsDiv = document.getElementById('equipmentCards');
+    
+    if (equipmentList.length === 0) {
+        const emptyDiv = document.getElementById('emptyEquipment');
+        const statsSection = document.getElementById('statsSection');
+        
+        statsSection.style.display = 'none';
+        emptyDiv.style.display = 'block';
+        cardsDiv.innerHTML = '';
+        return;
+    }
+    
+    cardsDiv.innerHTML = equipmentList.map(equip => createEquipmentCard(equip)).join('');
+    
+    // Initialize Swiper sliders for each card
+    setTimeout(() => {
+        document.querySelectorAll('.image-slider-container').forEach((container, index) => {
+            const swiper = new Swiper(container.querySelector('.swiper'), {
+                navigation: {
+                    nextEl: container.querySelector('.swiper-button-next'),
+                    prevEl: container.querySelector('.swiper-button-prev'),
+                },
+                loop: true,
+                spaceBetween: 10,
+            });
+        });
+    }, 100);
+}
+
+function createEquipmentCard(equip) {
+    const statusClass = `badge-${equip.status || 'good'}`;
+    const statusText = (equip.status || 'good').charAt(0).toUpperCase() + (equip.status || 'good').slice(1);
+    const availabilityPercentage = equip.total_count > 0 ? (equip.available_count / equip.total_count) * 100 : 0;
+    const userRole = localStorage.getItem("role");
+    const imageUrls = equip.image_urls || [];
+    
+    // Build image slides
+    let imageSlides = '';
+    if (imageUrls.length > 0) {
+        imageUrls.forEach((url, index) => {
+            let fullUrl = url;
+            if (!fullUrl.startsWith('http')) {
+                fullUrl = `http://127.0.0.1:8000${fullUrl}`;
+            }
+            imageSlides += `
+                <div class="swiper-slide">
+                    <img src="${fullUrl}" alt="${escapeHtml(equip.name)} - Image ${index+1}"
+                         onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI2Y4ZjlmYSIvPjx0ZXh0IHg9IjUwIiB5PSI1MCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjY2NjIj5JbWFnZSA${index+1}PC90ZXh0Pjwvc3ZnPg=='">
+                </div>
+            `;
+        });
+    } else {
+        imageSlides = `
+            <div class="swiper-slide no-image-slide">
+                <i class="bi bi-image"></i>
+            </div>
+        `;
+    }
+    
+    return `
+        <div class="equipment-card">
+            <div class="image-slider-container">
+                <div class="swiper">
+                    <div class="swiper-wrapper">
+                        ${imageSlides}
+                    </div>
+                    ${imageUrls.length > 1 ? `
+                        <div class="swiper-button-next"></div>
+                        <div class="swiper-button-prev"></div>
+                        <div class="image-counter">
+                            ${imageUrls.length} <i class="bi bi-images"></i>
+                        </div>
+                    ` : ''}
+                </div>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Name:</span>
+                <span class="info-value"><strong>${escapeHtml(equip.name || 'Unnamed')}</strong></span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Category:</span>
+                <span class="info-value">${escapeHtml(equip.category || 'Uncategorized')}</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Description:</span>
+                <span class="info-value">${escapeHtml(equip.description || 'No description')}</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Total:</span>
+                <span class="info-value">${equip.total_count || 0} units</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Available:</span>
+                <span class="info-value">
+                    <strong>${equip.available_count || 0}</strong> units
+                    <div class="availability-bar" style="margin-top: 3px;">
+                        <div class="availability-fill" style="width: ${availabilityPercentage}%"></div>
+                    </div>
+                </span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Price:</span>
+                <span class="info-value"><strong>₱${equip.price_php ? equip.price_php.toFixed(2) : '0.00'}</strong>/unit</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Status:</span>
+                <span class="info-value"><span class="badge ${statusClass}">${statusText}</span></span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Images:</span>
+                <span class="info-value">${imageUrls.length} <i class="bi bi-image"></i></span>
+            </div>
+            
+            <div class="button-group">
+                <button class="btn-inventory" onclick="openInventoryModal('${equip.id}')">
+                    <i class="bi bi-box-arrow-in-down"></i> Inventory
+                </button>
+                ${userRole === 'manager' ? `
+                    <button class="btn-edit" onclick="editEquipment('${equip.id}')">
+                        <i class="bi bi-pencil"></i> Edit
+                    </button>
+                    <button class="btn-delete" onclick="deleteEquipment('${equip.id}')">
+                        <i class="bi bi-trash"></i> Delete
+                    </button>
+                ` : ''}
+            </div>
+        </div>
+    `;
+}
+
+// ================= FILTER EQUIPMENT =================
+function filterEquipment() {
+    const searchInput = document.getElementById('searchEquipment');
+    const searchTerm = searchInput.value.toLowerCase();
+    
+    let filtered = allEquipment;
+    
+    // Apply category filter
+    if (currentCategory !== 'all') {
+        filtered = filtered.filter(equip => equip.category === currentCategory);
+    }
+    
+    // Apply search filter
+    if (searchTerm) {
+        filtered = filtered.filter(equip => 
+            (equip.name || '').toLowerCase().includes(searchTerm) ||
+            (equip.description || '').toLowerCase().includes(searchTerm) ||
+            (equip.category || '').toLowerCase().includes(searchTerm)
+        );
+    }
+    
+    renderEquipment(filtered);
+}
+
+// ================= CREATE EQUIPMENT =================
+window.openCreateModal = function() {
+    const userRole = localStorage.getItem("role");
+    if (userRole !== 'manager') {
+        alert("Only managers can add equipment");
+        return;
+    }
+    
+    // Clear form
+    document.getElementById('createName').value = '';
+    document.getElementById('createCategory').value = '';
+    document.getElementById('createDescription').value = '';
+    document.getElementById('createTotalCount').value = '1';
+    document.getElementById('createPrice').value = '';
+    document.getElementById('createStatus').value = 'good';
+    document.getElementById('createImages').value = '';
+    document.getElementById('createImagePreviewGrid').innerHTML = '<div class="empty-preview"><i class="bi bi-images"></i> No images selected</div>';
+    selectedImagesForCreate = [];
+    
+    createModal.show();
+};
+
+window.createEquipment = async function() {
+    const userRole = localStorage.getItem("role");
+    if (userRole !== 'manager') {
+        alert("Only managers can add equipment");
+        return;
+    }
+    
+    // Get form values
+    const name = document.getElementById('createName').value.trim();
+    const category = document.getElementById('createCategory').value.trim();
+    const description = document.getElementById('createDescription').value.trim();
+    const totalCount = parseInt(document.getElementById('createTotalCount').value);
+    const price = parseFloat(document.getElementById('createPrice').value);
+    const status = document.getElementById('createStatus').value;
+    
+    // Validation
+    if (!name || !category) {
+        alert("Please fill in required fields (Name and Category)");
+        return;
+    }
+    
+    if (totalCount < 1) {
+        alert("Total count must be at least 1");
+        return;
+    }
+    
+    if (price < 0) {
+        alert("Price cannot be negative");
+        return;
+    }
+    
+    try {
+        // Show loading
+        const createBtn = document.querySelector('#createEquipmentModal .btn-primary');
+        const originalText = createBtn.innerHTML;
+        createBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Creating...';
+        createBtn.disabled = true;
+        
+        // Create FormData for file upload
+        const formData = new FormData();
+        formData.append('name', name);
+        formData.append('category', category);
+        formData.append('description', description);
+        formData.append('total_count', totalCount);
+        formData.append('price_php', price);
+        formData.append('status', status);
+        
+        // Add all selected images
+        selectedImagesForCreate.forEach((file, index) => {
+            formData.append('images', file);
+        });
+        
+        console.log(`Creating equipment with ${selectedImagesForCreate.length} images`);
+        const createRes = await apiCall("/equipment/", "POST", formData, true);
+        
+        if (createRes && createRes.error) {
+            alert("Error creating equipment: " + createRes.error);
+            createBtn.innerHTML = originalText;
+            createBtn.disabled = false;
+            return;
+        }
+        
+        alert("✅ Equipment created successfully!");
+        
+        // Close modal
+        createModal.hide();
+        
+        // Reset button
+        createBtn.innerHTML = originalText;
+        createBtn.disabled = false;
+        
+        // Refresh equipment list
+        await loadEquipment();
+        
+    } catch (error) {
+        console.error("Error creating equipment:", error);
+        alert("Failed to create equipment: " + error.message);
+        
+        // Reset button on error
+        const createBtn = document.querySelector('#createEquipmentModal .btn-primary');
+        createBtn.innerHTML = '<i class="bi bi-check-circle"></i> Add Equipment';
+        createBtn.disabled = false;
+    }
+};
+
+// ================= EDIT EQUIPMENT =================
+window.editEquipment = async function(id) {
+    const userRole = localStorage.getItem("role");
+    if (userRole !== 'manager') {
+        alert("Only managers can edit equipment");
+        return;
+    }
+    
+    const equip = allEquipment.find(e => e.id === id);
+    if (!equip) {
+        alert("Equipment not found");
+        return;
+    }
+    
+    // Fill form with equipment data
+    document.getElementById('editEquipmentId').value = equip.id;
+    document.getElementById('editName').value = equip.name || '';
+    document.getElementById('editCategory').value = equip.category || '';
+    document.getElementById('editDescription').value = equip.description || '';
+    document.getElementById('editTotalCount').value = equip.total_count || 1;
+    document.getElementById('editPrice').value = equip.price_php || '';
+    document.getElementById('editStatus').value = equip.status || 'good';
+    document.getElementById('editImages').value = '';
+    document.getElementById('keepExistingImages').checked = true;
+    
+    // Store and show existing images
+    existingImagesForEdit = equip.image_urls || [];
+    previewExistingImages(existingImagesForEdit, 'editImagePreviewGrid');
+    
+    // Reset new image selections
+    selectedImagesForEdit = [];
+    
+    editModal.show();
+};
+
+window.saveEquipmentEdits = async function() {
+    const id = document.getElementById('editEquipmentId').value;
+    const keepExisting = document.getElementById('keepExistingImages').checked;
+    
+    // Get form values
+    const name = document.getElementById('editName').value.trim();
+    const category = document.getElementById('editCategory').value.trim();
+    const description = document.getElementById('editDescription').value.trim();
+    const totalCount = document.getElementById('editTotalCount').value;
+    const price = document.getElementById('editPrice').value;
+    const status = document.getElementById('editStatus').value;
+    
+    // Check if any data to update
+    if (!name && !category && !description && !totalCount && !price && !status && 
+        selectedImagesForEdit.length === 0 && existingImagesForEdit.length === 0) {
+        alert("No changes made");
+        return;
+    }
+    
+    try {
+        // Show loading
+        const saveBtn = document.querySelector('#editEquipmentModal .btn-primary');
+        const originalText = saveBtn.innerHTML;
+        saveBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Saving...';
+        saveBtn.disabled = true;
+        
+        // Create FormData for file upload
+        const formData = new FormData();
+        if (name) formData.append('name', name);
+        if (category) formData.append('category', category);
+        if (description !== undefined) formData.append('description', description);
+        if (totalCount) formData.append('total_count', parseInt(totalCount));
+        if (price) formData.append('price_php', parseFloat(price));
+        if (status) formData.append('status', status);
+        formData.append('keep_existing', keepExisting.toString());
+        
+        // Add new images
+        selectedImagesForEdit.forEach(file => {
+            formData.append('images', file);
+        });
+        
+        const res = await apiCall(`/equipment/${id}`, "PUT", formData, true);
+        
+        if (res && res.error) {
+            alert("Error: " + res.error);
+            saveBtn.innerHTML = originalText;
+            saveBtn.disabled = false;
+            return;
+        }
+        
+        alert("Equipment updated successfully!");
+        
+        editModal.hide();
+        
+        // Reset button
+        saveBtn.innerHTML = originalText;
+        saveBtn.disabled = false;
+        
+        await loadEquipment();
+        
+    } catch (error) {
+        console.error("Error updating equipment:", error);
+        alert("Failed to update equipment");
+        
+        // Reset button on error
+        const saveBtn = document.querySelector('#editEquipmentModal .btn-primary');
+        saveBtn.innerHTML = '<i class="bi bi-check-circle"></i> Save Changes';
+        saveBtn.disabled = false;
+    }
+};
+
+// ================= INVENTORY MANAGEMENT =================
+window.openInventoryModal = function(id) {
+    const userRole = localStorage.getItem("role");
+    if (userRole !== 'manager' && userRole !== 'staff') {
+        alert("Only staff or managers can update inventory");
+        return;
+    }
+    
+    const equip = allEquipment.find(e => e.id === id);
+    if (!equip) {
+        alert("Equipment not found");
+        return;
+    }
+    
+    // Fill form with current inventory data
+    document.getElementById('inventoryEquipmentId').value = equip.id;
+    document.getElementById('inventoryAvailableCount').value = equip.available_count || 0;
+    document.getElementById('inventoryStatus').value = equip.status || 'good';
+    
+    inventoryModal.show();
+};
+
+window.saveInventoryUpdate = async function() {
+    const id = document.getElementById('inventoryEquipmentId').value;
+    
+    const availableCount = document.getElementById('inventoryAvailableCount').value;
+    const status = document.getElementById('inventoryStatus').value;
+    
+    const updateData = {};
+    if (availableCount !== '') updateData.available_count = parseInt(availableCount);
+    if (status) updateData.status = status;
+    
+    try {
+        const res = await apiCall(`/equipment/${id}/inventory`, "PATCH", updateData);
+        
+        if (res && res.error) {
+            alert("Error: " + res.error);
+            return;
+        }
+        
+        alert("Inventory updated successfully!");
+        
+        inventoryModal.hide();
+        await loadEquipment();
+        
+    } catch (error) {
+        console.error("Error updating inventory:", error);
+        alert("Failed to update inventory");
+    }
+};
+
+// ================= DELETE EQUIPMENT =================
+window.deleteEquipment = async function(id) {
+    const userRole = localStorage.getItem("role");
+    if (userRole !== 'manager') {
+        alert("Only managers can delete equipment");
+        return;
+    }
+    
+    const equip = allEquipment.find(e => e.id === id);
+    if (!equip) {
+        alert("Equipment not found");
+        return;
+    }
+    
+    if (!confirm(`Are you sure you want to delete "${equip.name}"? This will delete ${equip.image_urls?.length || 0} images as well.`)) {
+        return;
+    }
+    
+    try {
+        const res = await apiCall(`/equipment/${id}`, "DELETE");
+        
+        if (res && res.error) {
+            alert("Error: " + res.error);
+            return;
+        }
+        
+        alert("Equipment deleted successfully!");
+        await loadEquipment();
+        
+    } catch (error) {
+        console.error("Error deleting equipment:", error);
+        alert("Failed to delete equipment");
+    }
+};
+
+// ================= UTILITY FUNCTIONS =================
+function logout() {
+    if (confirm('Are you sure you want to logout?')) {
+        localStorage.removeItem('token');
+        localStorage.removeItem('userName');
+        localStorage.removeItem('role');
+        localStorage.removeItem('userId');
+        window.location.href = 'login.html';
+    }
+}
+
+function escapeHtml(text) {
+    if (!text) return '';
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+</script>
+
+</body>
+</html>

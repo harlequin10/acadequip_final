@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcadEq - Staff Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">    
+    <style>
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 20px;
+            flex-wrap: wrap;
+        }
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            width: 200px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        .category-card svg {
+            width: 60px;
+            height: 60px;
+            fill: #2c3e50;
+            margin-bottom: 15px;
+        }
+        .category-label {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 16px;
+        }
+        .navbar-custom {
+            background: linear-gradient(135deg, #1a2980, #26d0ce);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .logo span {
+            color: #ffd700;
+        }
+        .auth-cart-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .profile-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            background: rgba(255,255,255,0.1);
+            padding: 8px 15px;
+            border-radius: 25px;
+            transition: background 0.3s ease;
+        }
+        .profile-container:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        .profile-name {
+            color: white;
+            font-weight: 500;
+        }
+        .profile-icon img {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+        .profile-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            min-width: 180px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-radius: 10px;
+            padding: 10px 0;
+            margin-top: 10px;
+            z-index: 1000;
+        }
+        .profile-dropdown.show {
+            display: block;
+        }
+        .dropdown-item {
+            display: block;
+            padding: 10px 20px;
+            color: #333;
+            text-decoration: none;
+            transition: background 0.2s;
+            font-size: 14px;
+        }
+        .dropdown-item:hover {
+            background: #f8f9fa;
+            color: #1a2980;
+        }
+        .dropdown-divider {
+            height: 1px;
+            background: #eee;
+            margin: 8px 0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .search-bar {
+            flex: 1;
+            max-width: 400px;
+            margin: 0 20px;
+        }
+        .search-bar input {
+            width: 100%;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 25px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 14px;
+        }
+        .search-bar input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+        .search-bar input:focus {
+            outline: none;
+            background: rgba(255,255,255,0.2);
+        }
+        .cart-icon {
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+        .cart-icon:hover {
+            background: rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar-custom">
+        <a href="staff.html" class="logo">STAFF ACAD<span>EQ</span></a>
+        
+        <div class="search-bar">
+            <input type="text" placeholder="Search for equipment...">
+        </div>
+
+        <div class="auth-cart-section">
+            <div class="profile-container" id="profileContainer">
+                <div class="profile-name" id="profileName">STAFF</div>
+                <div class="profile-icon">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Staff">
+                </div>
+                <div class="profile-dropdown" id="profileDropdown">
+                    <a href="profile.html" class="dropdown-item">My Profile</a>
+                    <a href="inventory.html" class="dropdown-item">Manage Inventory</a>
+                    <a href="rentals.html" class="dropdown-item">View Rentals</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" class="dropdown-item" onclick="logout()">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Staff Dashboard Categories -->
+    <section class="categories">
+        <div class="category-card" onclick="window.location.href='staff-manage-equipment.html'">
+            <svg viewBox="0 0 24 24">
+                <path d="M20,8h-3V4H3C1.9,4,1,4.9,1,6v12c0,1.1,0.9,2,2,2h16c1.1,0,2-0.9,2-2V10C21,8.9,20.1,8,20,8z M15,12H9v-2h6V12z M3,6h11v2H3V6z"/>
+            </svg>
+            <span class="category-label">Equipment Management</span>
+            <small class="text-muted mt-2">View and manage equipment inventory</small>
+        </div>
+        
+        <div class="category-card" onclick="window.location.href='inventory.html'">
+            <svg viewBox="0 0 24 24">
+                <path d="M19,3H5C3.9,3,3,3.9,3,5v14c0,1.1,0.9,2,2,2h14c1.1,0,2-0.9,2-2V5C21,3.9,20.1,3,19,3z M19,19H5V5h14V19z M7,12h10v2H7V12z M7,8h10v2H7V8z"/>
+            </svg>
+            <span class="category-label">Inventory Update</span>
+            <small class="text-muted mt-2">Update equipment availability</small>
+        </div>
+        
+        <div class="category-card" onclick="window.location.href='rentals.html'">
+            <svg viewBox="0 0 24 24">
+                <path d="M16,1H4C2.9,1,2,1.9,2,3v14h2V3h12V1z M15,5H8C6.9,5,6.01,5.9,6.01,7L6,21c0,1.1,0.89,2,1.99,2H19c1.1,0,2-0.9,2-2V11L15,5z M8,21V7h6v5h5v9H8z"/>
+            </svg>
+            <span class="category-label">Rental Management</span>
+            <small class="text-muted mt-2">Manage student rentals</small>
+        </div>
+        
+        <div class="category-card" onclick="window.location.href='returns.html'">
+            <svg viewBox="0 0 24 24">
+                <path d="M19,8l-4,4h3c0,3.31-2.69,6-6,6c-1.01,0-1.97-0.25-2.8-0.7l-1.46,1.46C8.97,19.54,10.43,20,12,20c4.42,0,8-3.58,8-8h3L19,8z M6,12c0-3.31,2.69-6,6-6c1.01,0,1.97,0.25,2.8,0.7l1.46-1.46C15.03,4.46,13.57,4,12,4c-4.42,0-8,3.58-8,8H1l4,4l4-4H6z"/>
+            </svg>
+            <span class="category-label">Returns & Check-ins</span>
+            <small class="text-muted mt-2">Process equipment returns</small>
+        </div>
+    </section>
+
+   
+    <section class="container">
+    
+        
+        <!-- Equipment Overview -->
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h3 id="totalEquipment">0</h3>
+                        <p class="text-muted">Total Equipment</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h3 id="availableEquipment">0</h3>
+                        <p class="text-muted">Available Now</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h3 id="activeRentals">0</h3>
+                        <p class="text-muted">Active Rentals</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // ========== INITIALIZATION ==========
+        document.addEventListener("DOMContentLoaded", function() {
+            // Check if user is logged in and is staff
+            checkStaffAuth();
+            
+            // Load profile name
+            loadProfileName();
+            
+            // Load dashboard data
+            loadDashboardData();
+            
+            // Setup event listeners
+            setupEventListeners();
+        });
+
+        // ========== AUTHENTICATION CHECK ==========
+        function checkStaffAuth() {
+            const token = localStorage.getItem("token");
+            const role = localStorage.getItem("role");
+            
+            if (!token) {
+                window.location.href = "login.html";
+                return;
+            }
+            
+            if (role !== "staff" && role !== "manager") {
+                alert("Access denied. Staff privileges required.");
+                window.location.href = role === "student" ? "student.html" : "login.html";
+                return;
+            }
+        }
+
+        // ========== LOAD PROFILE NAME ==========
+        function loadProfileName() {
+            const userName = localStorage.getItem("userName") || "Staff";
+            const userRole = localStorage.getItem("role") || "staff";
+            const profileNameElement = document.getElementById("profileName");
+            
+            if (profileNameElement) {
+                profileNameElement.textContent = `${userName} (${userRole.toUpperCase()})`;
+            }
+        }
+
+        // ========== SETUP EVENT LISTENERS ==========
+        function setupEventListeners() {
+            // Search functionality
+            const searchInput = document.querySelector('.search-bar input');
+            if (searchInput) {
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        searchEquipment(this.value);
+                    }
+                });
+            }
+            
+            // Profile dropdown
+            const profileContainer = document.getElementById('profileContainer');
+            if (profileContainer) {
+                profileContainer.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    toggleProfileDropdown();
+                });
+            }
+            
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(event) {
+                const dropdown = document.getElementById('profileDropdown');
+                const profileContainer = document.getElementById('profileContainer');
+                
+                if (dropdown && dropdown.classList.contains('show') && 
+                    !dropdown.contains(event.target) && 
+                    !profileContainer.contains(event.target)) {
+                    dropdown.classList.remove('show');
+                }
+            });
+        }
+
+        // ========== TOGGLE PROFILE DROPDOWN ==========
+        function toggleProfileDropdown() {
+            const dropdown = document.getElementById('profileDropdown');
+            if (dropdown) {
+                dropdown.classList.toggle('show');
+            }
+        }
+
+        // ========== LOAD DASHBOARD DATA ==========
+        async function loadDashboardData() {
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) return;
+                
+                // Load equipment stats
+                const equipmentResponse = await fetch('http://127.0.0.1:8000/equipment/', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                if (equipmentResponse.ok) {
+                    const equipmentData = await equipmentResponse.json();
+                    
+                    // Calculate totals
+                    let totalEquipment = equipmentData.length;
+                    let totalAvailable = equipmentData.reduce((sum, item) => 
+                        sum + (item.available_count || 0), 0);
+                    
+                    document.getElementById('totalEquipment').textContent = totalEquipment;
+                    document.getElementById('availableEquipment').textContent = totalAvailable;
+                }
+                
+                // Load recent rentals
+                await loadRecentActivity();
+                
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+            }
+        }
+
+        // ========== LOAD RECENT ACTIVITY ==========
+        async function loadRecentActivity() {
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) return;
+                
+                const response = await fetch('http://127.0.0.1:8000/rentals/', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                if (response.ok) {
+                    const rentalsData = await response.json();
+                    
+                    // Filter to show only recent/ongoing rentals
+                    const recentRentals = rentalsData.filter(rental => 
+                        rental.status === 'ongoing' || rental.status === 'active'
+                    ).slice(0, 5); // Show only 5 most recent
+                    
+                    document.getElementById('activeRentals').textContent = recentRentals.length;
+                    
+                    // Display recent activity
+                    const activityDiv = document.getElementById('recentActivity');
+                    
+                    if (recentRentals.length === 0) {
+                        activityDiv.innerHTML = `
+                            <div class="text-center py-3">
+                                <i class="bi bi-info-circle text-muted" style="font-size: 48px;"></i>
+                                <p class="text-muted mt-2">No recent activity</p>
+                            </div>
+                        `;
+                    } else {
+                        let html = '<div class="list-group list-group-flush">';
+                        
+                        recentRentals.forEach(rental => {
+                            const studentName = rental.student_name || 'Student';
+                            const dueDate = new Date(rental.due_date).toLocaleDateString();
+                            
+                            html += `
+                                <div class="list-group-item border-0">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <strong>${studentName}</strong>
+                                            <p class="mb-0 text-muted">Due: ${dueDate}</p>
+                                        </div>
+                                        <span class="badge ${rental.status === 'ongoing' ? 'bg-warning' : 'bg-success'}">
+                                            ${rental.status}
+                                        </span>
+                                    </div>
+                                </div>
+                            `;
+                        });
+                        
+                        html += '</div>';
+                        activityDiv.innerHTML = html;
+                    }
+                }
+                
+            } catch (error) {
+                console.error('Error loading recent activity:', error);
+            }
+        }
+
+        // ========== SEARCH FUNCTIONALITY ==========
+        function searchEquipment(query) {
+            if (!query.trim()) return;
+            
+            // Redirect to equipment page with search query
+            window.location.href = `equipment.html?search=${encodeURIComponent(query)}`;
+        }
+
+        // ========== LOGOUT FUNCTION ==========
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('token');
+                localStorage.removeItem('userName');
+                localStorage.removeItem('role');
+                localStorage.removeItem('userId');
+                localStorage.removeItem('studentId');
+                
+                window.location.href = 'login.html';
+            }
+        }
+
+        // ========== API HELPER ==========
+        async function apiCall(endpoint, method = "GET", body = null) {
+            const token = localStorage.getItem("token");
+            
+            const options = {
+                method: method,
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                }
+            };
+            
+            if (body) {
+                options.body = JSON.stringify(body);
+            }
+            
+            try {
+                const response = await fetch(`http://127.0.0.1:8000${endpoint}`, options);
+                
+                if (response.status === 401) {
+                    localStorage.clear();
+                    window.location.href = "login.html";
+                    return { error: "Session expired" };
+                }
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    return { error: data.detail || data.message || `Error ${response.status}` };
+                }
+                
+                return data;
+                
+            } catch (error) {
+                console.error("Network error:", error);
+                return { error: "Network error. Please check your connection." };
+            }
+        }
+
+        // ========== MAKE FUNCTIONS AVAILABLE GLOBALLY ==========
+        window.logout = logout;
+        window.toggleProfileDropdown = toggleProfileDropdown;
+        window.searchEquipment = searchEquipment;
+    </script>
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+</body>
+</html>

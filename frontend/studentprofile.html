@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ACADEQ STUDENT MANAGEMENT</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --orange: #FF7F2A;
+            --light-orange: #FFF3E0;
+            --blue: #1a2980;
+            --teal: #26d0ce;
+        }
+
+        body {
+            background: linear-gradient(180deg, var(--light-orange) 0%, #FFF 100%);
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+
+        .header {
+            background: white;
+            padding: 20px 40px;
+            border-bottom: 3px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .acad { color: var(--orange); }
+        .eq { color: #666; }
+
+        .profile-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            background: rgba(255, 127, 42, 0.1);
+            padding: 8px 15px;
+            border-radius: 25px;
+        }
+
+        .profile-name {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .profile-icon img {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 2px solid var(--orange);
+        }
+
+        .tabs {
+            display: flex;
+            padding: 0 20px;
+            margin-top: 20px;
+        }
+
+        .tab {
+            background: white;
+            border: 2px solid #ddd;
+            border-bottom: none;
+            padding: 12px 40px;
+            cursor: pointer;
+            border-radius: 20px 20px 0 0;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s;
+        }
+
+        .tab:hover {
+            background: #f8f9fa;
+        }
+
+        .tab.active {
+            background: var(--orange);
+            color: white;
+            border-color: var(--orange);
+        }
+
+        .content-area {
+            background: white;
+            border: 2px solid #ddd;
+            border-top: none;
+            min-height: 500px;
+            padding: 30px;
+            margin: 0 20px 20px;
+        }
+
+        .student-card {
+            border: 2px solid #ddd;
+            border-radius: 15px;
+            padding: 25px;
+            width: 280px;
+            display: inline-block;
+            vertical-align: top;
+            margin: 10px;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .avatar-circle {
+            width: 80px;
+            height: 80px;
+            border: 3px solid var(--orange);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #E3F2FD, #F3E5F5);
+        }
+
+        .avatar-icon {
+            width: 40px;
+            height: 40px;
+            fill: var(--orange);
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 12px;
+        }
+
+        .info-label {
+            color: #FF5722;
+            font-weight: 600;
+        }
+
+        .info-value {
+            color: #666;
+            text-align: right;
+            max-width: 150px;
+            word-break: break-word;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        button {
+            flex: 1;
+            border-radius: 25px;
+            padding: 8px 15px;
+            border: none;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .btn-approve { 
+            background: #4CAF50;
+        }
+        .btn-approve:hover {
+            background: #388E3C;
+        }
+        
+        .btn-reject, .btn-delete { 
+            background: #F44336;
+        }
+        .btn-reject:hover, .btn-delete:hover {
+            background: #D32F2F;
+        }
+        
+        .btn-edit { 
+            background: var(--orange);
+        }
+        .btn-edit:hover {
+            background: #E56A00;
+        }
+        
+        .btn-create { 
+            background: linear-gradient(135deg, var(--blue), var(--teal));
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 20px 20px 0;
+        }
+        
+        .btn-create:hover {
+            background: linear-gradient(135deg, #0d1a6b, #1cb9b7);
+        }
+        
+        .btn-back { 
+            background: #6c757d;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-back:hover {
+            background: #5a6268;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            margin: 20px 20px 0;
+        }
+        
+        .no-data {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #999;
+        }
+        
+        .error {
+            text-align: center;
+            padding: 50px;
+            color: #F44336;
+        }
+        
+        .badge {
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+        
+        .badge-active {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .badge-pending {
+            background: #FF9800;
+            color: white;
+        }
+        
+        /* Modal styling */
+        .modal-body .form-label {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+            display: block;
+        }
+        
+        .modal-body .form-control, 
+        .modal-body .form-select {
+            margin-bottom: 15px;
+            display: block;
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        .modal-body .form-control:focus,
+        .modal-body .form-select:focus {
+            border-color: var(--orange);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 127, 42, 0.2);
+        }
+        
+        .text-muted {
+            font-size: 12px;
+            color: #666;
+            display: block;
+        }
+        
+        .search-box {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            padding: 8px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 300px;
+            margin-left: 20px;
+        }
+        
+        .search-box input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 14px;
+        }
+        
+        .search-box i {
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1><span class="acad">ACAD</span><span class="eq">EQ STUDENT MANAGEMENT</span></h1>
+    <div style="display: flex; align-items: center; gap: 20px;">
+        <div class="profile-container" onclick="window.location.href='profile.html'">
+            <div class="profile-name" id="profileName">MANAGER</div>
+            <div class="profile-icon">
+                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Manager">
+            </div>
+        </div>
+        <button class="btn-back" onclick="logout()">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </button>
+    </div>
+</div>
+
+<!-- Header Actions -->
+<div class="header-actions">
+    <button class="btn-back" onclick="window.location.href='manager.html'">
+        <i class="bi bi-arrow-left"></i> Back to Dashboard
+    </button>
+    <button class="btn-create" onclick="openCreateModal()">
+        <i class="bi bi-person-plus"></i> Create Student
+    </button>
+    <div class="search-box">
+        <i class="bi bi-search"></i>
+        <input type="text" id="searchStudents" placeholder="Search students...">
+    </div>
+</div>
+
+<!-- Tabs -->
+<div class="tabs">
+    <div class="tab" id="approvalTab" onclick="switchTab('approval')">
+        <i class="bi bi-hourglass-split"></i> Approval Requests
+    </div>
+    <div class="tab active" id="activeTab" onclick="switchTab('active')">
+        <i class="bi bi-person-check"></i> Active Students
+    </div>
+</div>
+
+<!-- Content Area -->
+<div class="content-area" id="contentArea">
+    <!-- Student cards will load here -->
+</div>
+
+<!-- CREATE STUDENT MODAL -->
+<div class="modal fade" id="createStudentModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-person-plus"></i> Create New Student</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="createStudentForm">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label class="form-label">First Name *</label>
+                            <input type="text" id="createFirstName" class="form-control" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Middle Name</label>
+                            <input type="text" id="createMiddleName" class="form-control" placeholder="Optional">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Last Name *</label>
+                            <input type="text" id="createLastName" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Email *</label>
+                            <input type="email" id="createEmail" class="form-control" placeholder="@msugensan.edu.ph" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Student ID *</label>
+                            <input type="text" id="createStudentCode" class="form-control" placeholder="0000-0000" required>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Password *</label>
+                            <input type="password" id="createPassword" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Confirm Password *</label>
+                            <input type="password" id="createConfirmPassword" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <small class="text-muted">* Required fields. Use MSU Gensan email format. Student ID format: 0000-0000</small>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle"></i> Cancel
+                </button>
+                <button type="button" class="btn btn-primary" onclick="createStudent()">
+                    <i class="bi bi-person-check"></i> Create Student
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- EDIT STUDENT MODAL -->
+<div class="modal fade" id="editStudentModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-pencil"></i> Edit Student</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editStudentId">
+                <div class="row">
+                    <div class="col-md-4">
+                        <label class="form-label">First Name</label>
+                        <input type="text" id="editFirstName" class="form-control">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Middle Name</label>
+                        <input type="text" id="editMiddleName" class="form-control">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Last Name</label>
+                        <input type="text" id="editLastName" class="form-control">
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Email</label>
+                        <input type="email" id="editEmail" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Student ID</label>
+                        <input type="text" id="editStudentCode" class="form-control">
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-md-12">
+                        <label class="form-label">Account Status *</label>
+                        <select id="editStatus" class="form-control">
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive (Pending Approval)</option>
+                        </select>
+                        <small class="text-muted">Active = can login, Inactive = cannot login (pending approval)</small>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle"></i> Cancel
+                </button>
+                <button type="button" class="btn btn-primary" onclick="saveStudentEdits()">
+                    <i class="bi bi-check-circle"></i> Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ================= GLOBAL VARIABLES =================
+let currentTab = 'active';
+let allStudents = [];
+
+// ================= INITIAL LOAD =================
+document.addEventListener("DOMContentLoaded", async () => {
+    console.log("Page loaded");
+    
+    // Check authentication
+    const token = localStorage.getItem("token");
+    const role = localStorage.getItem("role");
+    
+    if (!token || role !== "manager") {
+        alert("Access denied. Manager privileges required.");
+        window.location.href = role === "student" ? "student.html" : "login.html";
+        return;
+    }
+    
+    // Display manager name
+    const userName = localStorage.getItem("userName") || "Manager";
+    document.getElementById("profileName").textContent = `${userName} (MANAGER)`;
+    
+    // Setup search
+    document.getElementById("searchStudents").addEventListener("input", filterStudents);
+    
+    // Load initial data
+    await loadAllStudents();
+    switchTab('active');
+});
+
+// ================= API HELPER =================
+async function apiCall(endpoint, method = "GET", body = null) {
+    const token = localStorage.getItem("token");
+    
+    const options = {
+        method: method,
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+        }
+    };
+    
+    if (body) {
+        options.body = JSON.stringify(body);
+    }
+    
+    try {
+        console.log(`API ${method} ${endpoint}`, body);
+        const response = await fetch(`http://127.0.0.1:8000${endpoint}`, options);
+        
+        if (response.status === 401) {
+            localStorage.clear();
+            window.location.href = "login.html";
+            return { error: "Session expired" };
+        }
+        
+        const data = await response.json();
+        
+        if (!response.ok) {
+            return { error: data.detail || data.message || `Error ${response.status}` };
+        }
+        
+        return data;
+        
+    } catch (error) {
+        console.error("Network error:", error);
+        return { error: "Network error. Please check your connection." };
+    }
+}
+
+// ================= CREATE STUDENT FUNCTIONS =================
+window.openCreateModal = function() {
+    // Clear form
+    document.getElementById('createFirstName').value = '';
+    document.getElementById('createMiddleName').value = '';
+    document.getElementById('createLastName').value = '';
+    document.getElementById('createEmail').value = '';
+    document.getElementById('createStudentCode').value = '';
+    document.getElementById('createPassword').value = '';
+    document.getElementById('createConfirmPassword').value = '';
+    
+    // Show modal
+    const modal = new bootstrap.Modal(document.getElementById('createStudentModal'));
+    modal.show();
+};
+
+window.createStudent = async function() {
+    // Get form values
+    const firstName = document.getElementById('createFirstName').value.trim();
+    const middleName = document.getElementById('createMiddleName').value.trim();
+    const lastName = document.getElementById('createLastName').value.trim();
+    const email = document.getElementById('createEmail').value.trim();
+    const studentCode = document.getElementById('createStudentCode').value.trim();
+    const password = document.getElementById('createPassword').value;
+    const confirmPassword = document.getElementById('createConfirmPassword').value;
+    
+    // Validation
+    if (!firstName || !lastName || !email || !studentCode || !password || !confirmPassword) {
+        alert("Please fill in all required fields");
+        return;
+    }
+    
+    // Email validation (MSU Gensan email)
+    if (!email.endsWith("@msugensan.edu.ph")) {
+        alert("Only MSU Gensan email addresses are allowed (@msugensan.edu.ph)");
+        return;
+    }
+    
+    // Student ID validation (0000-0000 format)
+    const sidRe = /^\d{4}-\d{4}$/;
+    if (!sidRe.test(studentCode)) {
+        alert("Student ID must be in format 0000-0000");
+        return;
+    }
+    
+    if (password !== confirmPassword) {
+        alert("Passwords do not match");
+        return;
+    }
+    
+    if (password.length < 6) {
+        alert("Password must be at least 6 characters");
+        return;
+    }
+    
+    try {
+        // Show loading
+        const createBtn = document.querySelector('#createStudentModal .btn-primary');
+        const originalText = createBtn.textContent;
+        createBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Creating...';
+        createBtn.disabled = true;
+        
+        // Step 1: Create the student using the registration endpoint
+        const studentData = {
+            first_name: firstName,
+            middle_name: middleName,
+            last_name: lastName,
+            student_id: studentCode,
+            email: email,
+            password: password,
+            role: "student"
+        };
+        
+        console.log("Step 1: Creating student via /users/register:", studentData);
+        const createRes = await apiCall("/users/register", "POST", studentData);
+        
+        if (createRes && createRes.error) {
+            alert("Error creating student: " + createRes.error);
+            createBtn.innerHTML = originalText;
+            createBtn.disabled = false;
+            return;
+        }
+        
+        if (!createRes.id) {
+            alert("Registration failed: " + (createRes.error || JSON.stringify(createRes)));
+            createBtn.innerHTML = originalText;
+            createBtn.disabled = false;
+            return;
+        }
+        
+        console.log("Student created with ID:", createRes.id, "Active status:", createRes.is_active);
+        
+        // Step 2: If student was created as active, deactivate them immediately
+        if (createRes.is_active === true) {
+            console.log("Step 2: Student was created as active. Deactivating...");
+            const deactivateRes = await apiCall(`/users/${createRes.id}`, "PATCH", {
+                is_active: false
+            });
+            
+            if (deactivateRes && deactivateRes.error) {
+                console.warn("Could not deactivate student:", deactivateRes.error);
+                alert("Student created but could not set to pending status. You may need to approve them manually.");
+            } else {
+                console.log("Student successfully deactivated (set to pending)");
+                alert("✅ Student created successfully! They will appear in Approval Requests for activation.");
+            }
+        } else {
+            console.log("Student was already created as inactive (pending)");
+            alert("✅ Student created successfully! They will appear in Approval Requests for activation.");
+        }
+        
+        // Close modal
+        const modal = bootstrap.Modal.getInstance(document.getElementById('createStudentModal'));
+        modal.hide();
+        
+        // Reset button
+        createBtn.innerHTML = originalText;
+        createBtn.disabled = false;
+        
+        // Refresh data and switch to approval tab
+        await loadAllStudents();
+        switchTab('approval');
+        
+    } catch (error) {
+        console.error("Error creating student:", error);
+        alert("Failed to create student: " + error.message);
+        
+        // Reset button on error
+        const createBtn = document.querySelector('#createStudentModal .btn-primary');
+        createBtn.innerHTML = '<i class="bi bi-person-check"></i> Create Student';
+        createBtn.disabled = false;
+    }
+};
+
+// ================= LOAD ALL STUDENTS =================
+async function loadAllStudents() {
+    const contentArea = document.getElementById('contentArea');
+    contentArea.innerHTML = '<div class="loading"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div><p class="text-muted mt-3">Loading students...</p></div>';
+    
+    try {
+        // Load all users
+        const res = await apiCall("/users/");
+        
+        if (res && res.error) {
+            contentArea.innerHTML = `<div class="error">${res.error}</div>`;
+            return;
+        }
+        
+        if (!Array.isArray(res)) {
+            contentArea.innerHTML = '<div class="error">Invalid response from server</div>';
+            return;
+        }
+        
+        // Filter only students
+        allStudents = res.filter(u => u.role === "student");
+        console.log(`Loaded ${allStudents.length} students`);
+        
+        // Show current tab
+        switchTab(currentTab);
+        
+    } catch (error) {
+        console.error("Error loading students:", error);
+        contentArea.innerHTML = '<div class="error">Failed to load students</div>';
+    }
+}
+
+// ================= TAB SWITCH =================
+function switchTab(tab) {
+    currentTab = tab;
+    
+    // Update tab UI
+    document.getElementById('approvalTab').classList.remove('active');
+    document.getElementById('activeTab').classList.remove('active');
+    
+    if (tab === 'approval') {
+        document.getElementById('approvalTab').classList.add('active');
+        loadPendingStudents();
+    } else {
+        document.getElementById('activeTab').classList.add('active');
+        loadActiveStudents();
+    }
+}
+
+// ================= LOAD PENDING STUDENTS =================
+function loadPendingStudents() {
+    const pendingStudents = allStudents.filter(student => !student.is_active);
+    renderStudents(pendingStudents, true);
+}
+
+// ================= LOAD ACTIVE STUDENTS =================
+function loadActiveStudents() {
+    const activeStudents = allStudents.filter(student => student.is_active);
+    renderStudents(activeStudents, false);
+}
+
+// ================= RENDER STUDENTS =================
+function renderStudents(students, isPending) {
+    const contentArea = document.getElementById('contentArea');
+    
+    if (students.length === 0) {
+        contentArea.innerHTML = `
+            <div class="no-data">
+                <div style="font-size: 64px; margin-bottom: 20px; opacity: 0.3;">
+                    <i class="bi bi-${isPending ? 'hourglass-split' : 'people'}"></i>
+                </div>
+                <h4 class="text-muted mb-3">${isPending ? 'No pending approval requests.' : 'No active students.'}</h4>
+                <p class="text-muted">${!isPending ? 'Click "Create Student" button to add a new student.' : 'All students have been approved.'}</p>
+            </div>
+        `;
+        return;
+    }
+    
+    contentArea.innerHTML = students.map(student => createStudentCard(student, isPending)).join('');
+}
+
+// ================= CREATE STUDENT CARD =================
+function createStudentCard(student, isPending) {
+    const statusClass = student.is_active ? 'badge-active' : 'badge-pending';
+    const statusText = student.is_active ? 'Active' : 'Pending';
+    const createdDate = student.created_at ? formatDate(student.created_at) : 'N/A';
+    
+    return `
+        <div class="student-card">
+            <div class="avatar-circle">
+                <svg class="avatar-icon" viewBox="0 0 24 24">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Student ID:</span>
+                <span class="info-value">${escapeHtml(student.student_id || 'N/A')}</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">First Name:</span>
+                <span class="info-value">${escapeHtml(student.first_name || '')}</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Middle Name:</span>
+                <span class="info-value">${escapeHtml(student.middle_name || '')}</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Last Name:</span>
+                <span class="info-value">${escapeHtml(student.last_name || '')}</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Email:</span>
+                <span class="info-value">${escapeHtml(student.email || '')}</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Status:</span>
+                <span class="info-value"><span class="badge ${statusClass}">${statusText}</span></span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">${isPending ? 'Requested:' : 'Created:'}</span>
+                <span class="info-value">${createdDate}</span>
+            </div>
+            
+            <div class="button-group">
+                ${isPending ? `
+                    <button class="btn-approve" onclick="approveStudent('${student.id}')">
+                        <i class="bi bi-check-circle"></i> Approve
+                    </button>
+                    <button class="btn-reject" onclick="rejectStudent('${student.id}')">
+                        <i class="bi bi-x-circle"></i> Reject
+                    </button>
+                ` : `
+                    <button class="btn-edit" onclick="editStudent('${student.id}')">
+                        <i class="bi bi-pencil"></i> Edit
+                    </button>
+                    <button class="btn-delete" onclick="deleteStudent('${student.id}')">
+                        <i class="bi bi-trash"></i> Delete
+                    </button>
+                `}
+            </div>
+        </div>
+    `;
+}
+
+// ================= FILTER STUDENTS =================
+function filterStudents() {
+    const searchInput = document.getElementById('searchStudents');
+    const searchTerm = searchInput.value.toLowerCase();
+    
+    if (!searchTerm) {
+        if (currentTab === 'active') {
+            loadActiveStudents();
+        } else {
+            loadPendingStudents();
+        }
+        return;
+    }
+    
+    let filteredStudents = [];
+    if (currentTab === 'active') {
+        filteredStudents = allStudents.filter(student => 
+            student.is_active && (
+                (student.first_name || '').toLowerCase().includes(searchTerm) ||
+                (student.last_name || '').toLowerCase().includes(searchTerm) ||
+                (student.student_id || '').toLowerCase().includes(searchTerm) ||
+                (student.email || '').toLowerCase().includes(searchTerm)
+            )
+        );
+    } else {
+        filteredStudents = allStudents.filter(student => 
+            !student.is_active && (
+                (student.first_name || '').toLowerCase().includes(searchTerm) ||
+                (student.last_name || '').toLowerCase().includes(searchTerm) ||
+                (student.student_id || '').toLowerCase().includes(searchTerm) ||
+                (student.email || '').toLowerCase().includes(searchTerm)
+            )
+        );
+    }
+    
+    renderStudents(filteredStudents, currentTab === 'approval');
+}
+
+// ================= ACTION FUNCTIONS =================
+
+// Approve Student
+window.approveStudent = async function(id) {
+    if (!confirm("Approve this student? They will be able to login and use the system.")) return;
+    
+    try {
+        const res = await apiCall(`/users/${id}`, "PATCH", { is_active: true });
+        
+        if (res && res.error) {
+            alert("Error: " + res.error);
+            return;
+        }
+        
+        alert("Student approved successfully!");
+        await loadAllStudents();
+        
+    } catch (error) {
+        console.error("Error approving student:", error);
+        alert("Failed to approve student");
+    }
+};
+
+// Reject Student
+window.rejectStudent = async function(id) {
+    if (!confirm("Reject this student? This will delete their account permanently.")) return;
+    
+    try {
+        const res = await apiCall(`/users/${id}`, "DELETE");
+        
+        if (res && res.error) {
+            alert("Error: " + res.error);
+            return;
+        }
+        
+        alert("Student rejected and deleted!");
+        await loadAllStudents();
+        
+    } catch (error) {
+        console.error("Error rejecting student:", error);
+        alert("Failed to reject student");
+    }
+};
+
+// Edit Student
+window.editStudent = async function(id) {
+    const student = allStudents.find(s => s.id === id);
+    if (!student) {
+        alert("Student not found");
+        return;
+    }
+    
+    // Fill form with student data
+    document.getElementById('editStudentId').value = student.id;
+    document.getElementById('editFirstName').value = student.first_name || '';
+    document.getElementById('editMiddleName').value = student.middle_name || '';
+    document.getElementById('editLastName').value = student.last_name || '';
+    document.getElementById('editEmail').value = student.email || '';
+    document.getElementById('editStudentCode').value = student.student_id || '';
+    
+    // Set the status dropdown
+    const statusSelect = document.getElementById('editStatus');
+    statusSelect.value = student.is_active ? 'active' : 'inactive';
+    
+    const modal = new bootstrap.Modal(document.getElementById('editStudentModal'));
+    modal.show();
+};
+
+// Save Student Edits
+window.saveStudentEdits = async function() {
+    const id = document.getElementById('editStudentId').value;
+    const statusValue = document.getElementById('editStatus').value;
+    
+    // Prepare update data
+    const updatedData = {
+        first_name: document.getElementById('editFirstName').value,
+        middle_name: document.getElementById('editMiddleName').value,
+        last_name: document.getElementById('editLastName').value,
+        email: document.getElementById('editEmail').value,
+        student_id: document.getElementById('editStudentCode').value,
+        // Convert status dropdown value to boolean
+        is_active: statusValue === 'active'
+    };
+    
+    // Confirm status change if it's changing
+    const student = allStudents.find(s => s.id === id);
+    if (student) {
+        const oldStatus = student.is_active ? 'Active' : 'Inactive';
+        const newStatus = statusValue === 'active' ? 'Active' : 'Inactive';
+        
+        if (student.is_active !== (statusValue === 'active')) {
+            if (!confirm(`Change student status from "${oldStatus}" to "${newStatus}"?\n\nActive = Can login\nInactive = Cannot login (pending approval)`)) {
+                return;
+            }
+        }
+    }
+    
+    try {
+        const res = await apiCall(`/users/${id}`, "PATCH", updatedData);
+        
+        if (res && res.error) {
+            alert("Error: " + res.error);
+            return;
+        }
+        
+        alert("Student updated successfully!");
+        
+        const modal = bootstrap.Modal.getInstance(document.getElementById('editStudentModal'));
+        modal.hide();
+        
+        await loadAllStudents();
+        
+    } catch (error) {
+        console.error("Error updating student:", error);
+        alert("Failed to update student");
+    }
+};
+
+// Delete Student
+window.deleteStudent = async function(id) {
+    if (!confirm("Delete this student? This action cannot be undone.")) return;
+    
+    try {
+        const res = await apiCall(`/users/${id}`, "DELETE");
+        
+        if (res && res.error) {
+            alert("Error: " + res.error);
+            return;
+        }
+        
+        alert("Student deleted successfully!");
+        await loadAllStudents();
+        
+    } catch (error) {
+        console.error("Error deleting student:", error);
+        alert("Failed to delete student");
+    }
+};
+
+// ================= UTILITY FUNCTIONS =================
+function logout() {
+    if (confirm('Are you sure you want to logout?')) {
+        localStorage.removeItem('token');
+        localStorage.removeItem('userName');
+        localStorage.removeItem('role');
+        localStorage.removeItem('userId');
+        window.location.href = 'login.html';
+    }
+}
+
+function formatDate(dateString) {
+    if (!dateString) return 'N/A';
+    try {
+        const date = new Date(dateString);
+        return date.toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric'
+        });
+    } catch (e) {
+        return 'Invalid date';
+    }
+}
+
+function escapeHtml(text) {
+    if (!text) return '';
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+// Make functions available globally
+window.switchTab = switchTab;
+</script>
+
+</body>
+</html>
