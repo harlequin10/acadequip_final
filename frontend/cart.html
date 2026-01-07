@@ -19,6 +19,8 @@
             --secondary-orange: #FF6B35;
             --light-cream: #FFF5E6;
             --dark-text: #2C3E50;
+            --late-fee-red: #dc3545;
+            --warning-yellow: #ffc107;
         }
 
         body {
@@ -559,6 +561,18 @@
         .status-rented { background: #cce5ff; color: #004085; }
         .status-completed { background: #e2e3e5; color: #383d41; }
         .status-cancelled { background: #f8d7da; color: #721c24; }
+        .status-returned { background: #d4edda; color: #155724; }
+        .status-overdue { 
+            background: linear-gradient(135deg, #f8d7da, #dc3545); 
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(220, 53, 69, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
+        }
 
         .rental-details {
             display: grid;
@@ -636,7 +650,7 @@
             margin-bottom: 20px;
         }
 
-        /* Rental Modal */
+        /* Rental Modal - FIXED FOR SCROLLING */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -646,8 +660,10 @@
             background: rgba(0, 0, 0, 0.5);
             display: none;
             justify-content: center;
-            align-items: center;
+            align-items: flex-start;
             z-index: 2000;
+            overflow-y: auto;
+            padding: 20px 0;
         }
 
         .modal-content {
@@ -655,9 +671,13 @@
             border-radius: 15px;
             width: 90%;
             max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
             padding: 30px;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
             animation: modalSlideIn 0.3s ease;
+            margin-top: 20px;
+            margin-bottom: 20px;
         }
 
         @keyframes modalSlideIn {
@@ -676,6 +696,12 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 25px;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 10;
+            padding-top: 5px;
+            padding-bottom: 5px;
         }
 
         .modal-title {
@@ -695,6 +721,11 @@
 
         .close-modal:hover {
             color: var(--dark-text);
+        }
+
+        .modal-body {
+            max-height: calc(90vh - 150px);
+            overflow-y: auto;
         }
 
         .form-group {
@@ -766,6 +797,12 @@
             display: flex;
             gap: 15px;
             margin-top: 30px;
+            position: sticky;
+            bottom: 0;
+            background: white;
+            z-index: 10;
+            padding-top: 10px;
+            padding-bottom: 5px;
         }
 
         .modal-footer button {
@@ -1016,10 +1053,14 @@
             border-radius: 15px;
             width: 90%;
             max-width: 400px;
+            max-height: 90vh;
+            overflow-y: auto;
             padding: 30px;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
             animation: modalSlideIn 0.3s ease;
             text-align: center;
+            margin-top: 20px;
+            margin-bottom: 20px;
         }
         
         .confirmation-modal h3 {
@@ -1143,6 +1184,243 @@
             font-size: 13px;
             color: #383d41;
         }
+        
+        /* Equipment image in cart */
+        .equipment-image {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 15px;
+            border: 2px solid #eaeaea;
+        }
+        
+        .item-info-with-image {
+            display: flex;
+            align-items: center;
+        }
+        
+        .equipment-details {
+            flex: 1;
+        }
+
+        /* Style for scrollbars in modal */
+        .modal-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .modal-content::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 4px;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb:hover {
+            background: #aaa;
+        }
+
+        /* ========== LATE FEE STYLES ========== */
+        .late-fee-notification {
+            background: linear-gradient(135deg, #f8d7da, #dc3545);
+            color: #721c24;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 4px solid #dc3545;
+            animation: pulse-red 2s infinite;
+        }
+
+        .late-fee-notification h5 {
+            color: #721c24;
+            margin-bottom: 8px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .late-fee-details {
+            background: white;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 10px;
+            border: 1px solid #f5c6cb;
+        }
+
+        .late-fee-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid #f8d7da;
+            font-size: 14px;
+        }
+
+        .late-fee-item:last-child {
+            border-bottom: none;
+        }
+
+        .late-fee-label {
+            color: #721c24;
+            font-weight: 500;
+        }
+
+        .late-fee-value {
+            font-weight: 700;
+            color: var(--late-fee-red);
+        }
+
+        .late-fee-total {
+            font-size: 16px;
+            font-weight: 800;
+            padding-top: 8px;
+            margin-top: 8px;
+            border-top: 2px solid #f8d7da;
+        }
+
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(220, 53, 69, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
+        }
+
+        /* Overdue warning */
+        .overdue-warning {
+            background: linear-gradient(135deg, #fff3cd, #ffc107);
+            color: #856404;
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .overdue-warning h5 {
+            color: #856404;
+            margin-bottom: 5px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Late Fee Summary Section */
+        .late-fee-summary {
+            background: linear-gradient(135deg, #f8d7da, #dc3545);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .late-fee-summary h3 {
+            color: #721c24;
+            margin-bottom: 15px;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .late-fee-summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(114, 28, 36, 0.2);
+            font-size: 15px;
+        }
+
+        .late-fee-summary-item:last-child {
+            border-bottom: none;
+            padding-top: 15px;
+            margin-top: 5px;
+            border-top: 2px solid rgba(114, 28, 36, 0.3);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        /* Overdue Rental Styling */
+        .overdue-rental {
+            border-left: 4px solid var(--late-fee-red) !important;
+            background: #f8f9fa;
+        }
+
+        .overdue-rental .rental-title {
+            color: var(--late-fee-red);
+        }
+
+        /* Payment Warning */
+        .payment-warning {
+            background: #fff3cd;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-left: 4px solid #ffc107;
+            font-size: 14px;
+            color: #856404;
+        }
+
+        .payment-warning i {
+            margin-right: 8px;
+        }
+
+        /* View Late Fees Button */
+        .view-latefees-btn {
+            background: linear-gradient(135deg, var(--secondary-orange), var(--primary-orange));
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .view-latefees-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+        }
+
+        /* Pay Late Fee Button */
+        .pay-latefee-btn {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .pay-latefee-btn:hover {
+            background: linear-gradient(135deg, #20c997, #28a745);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+        }
+
+        .pay-latefee-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
     </style>
 </head>
 <body>
@@ -1187,6 +1465,7 @@
         <h1 class="page-title">My Cart</h1>
         <p class="page-subtitle" id="cart-subtitle">Cart Items (<span id="item-count">0</span>)</p>
 
+
         <div class="error-message" id="error-message">
             <i class="fas fa-exclamation-circle"></i> <span id="error-text"></span>
         </div>
@@ -1223,11 +1502,14 @@
                 </div>
             </div>
 
-            <!-- My Rentals Section -->
+            <!-- My Current Rentals Section -->
             <div class="cart-section">
-                <h2 class="section-title">
-                    My Current Rentals
-                </h2>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 class="section-title" style="margin: 0;">My Current Rentals</h2>
+                    <button class="view-latefees-btn" id="viewLateFeesBtn" onclick="showLateFeeDetails()" style="display: none;">
+                        <i class="fas fa-file-invoice-dollar"></i> View Late Fee Details
+                    </button>
+                </div>
                 <div id="rentals-container">
                     <div class="loading" id="loading-rentals">
                         <i class="fas fa-spinner"></i>
@@ -1250,9 +1532,7 @@
                 <button class="close-modal" onclick="closeRentalModal()">&times;</button>
             </div>
             
-            <div id="modal-body">
-                <!-- REMOVED: Start Date selection -->
-                
+            <div class="modal-body" id="modal-body">
                 <div class="form-group">
                     <label for="pickup-date">Pickup Date *</label>
                     <input type="date" id="pickup-date" min="" required>
@@ -1335,6 +1615,26 @@
         </div>
     </div>
 
+    <!-- Late Fee Details Modal -->
+    <div class="modal-overlay" id="late-fee-modal" style="display: none;">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="fas fa-file-invoice-dollar"></i> Late Fee Details</h3>
+                <button class="close-modal" onclick="closeLateFeeModal()">&times;</button>
+            </div>
+            
+            <div class="modal-body" id="late-fee-body">
+                <!-- Late fee details will be loaded here -->
+            </div>
+            
+            <div class="modal-footer">
+                <button class="modal-cancel" onclick="closeLateFeeModal()">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script>
     // ========== CONFIGURATION ==========
     const API_BASE_URL = 'http://127.0.0.1:8000';
@@ -1343,12 +1643,15 @@
     let cartItems = [];
     let equipmentDetails = {};
     let selectedItems = new Set();
-    let currentRentalType = null; // 'all', 'selected', or equipment_id
+    let currentRentalType = null;
     let userRentals = [];
-    let rentalEquipmentCache = {}; // Cache for equipment names in rentals
-    let rentalToCancel = null; // Store the rental ID to cancel
-    let rentalToDelete = null; // Store the rental ID to delete
-    let checkRentalStatusInterval = null; // Interval for checking rental status
+    let rentalToCancel = null;
+    let rentalToDelete = null;
+    let autoCancelInterval = null;
+    let lateFeeConfig = {
+        daily_percentage: 100, // 100% of rental price per day
+        grace_hours: 2, // 2 hours grace period
+    };
 
     // Toggle profile dropdown menu
     function toggleProfileMenu() {
@@ -1370,7 +1673,6 @@
 
     // Logout function
     function logout() {
-        // Clear local storage
         localStorage.removeItem('authToken');
         localStorage.removeItem('userId');
         localStorage.removeItem('userName');
@@ -1378,12 +1680,10 @@
         localStorage.removeItem('token');
         localStorage.removeItem('role');
         
-        // Clear interval if it exists
-        if (checkRentalStatusInterval) {
-            clearInterval(checkRentalStatusInterval);
+        if (autoCancelInterval) {
+            clearInterval(autoCancelInterval);
         }
         
-        // Redirect to login page
         window.location.href = 'login.html';
     }
 
@@ -1405,13 +1705,11 @@
         
         const token = localStorage.getItem('token');
         
-        // Check if user is logged in
         if (!token) {
             window.location.href = '/login.html';
             return;
         }
         
-        // Check if user is a student
         const userRole = localStorage.getItem('role');
         if (userRole !== 'student') {
             alert('Only students can access the cart.');
@@ -1419,30 +1717,25 @@
             return;
         }
         
-        // Set minimum date to today for pickup date
         const today = new Date().toISOString().split('T')[0];
         const pickupDateInput = document.getElementById('pickup-date');
         if (pickupDateInput) {
             pickupDateInput.min = today;
-            // Set default to tomorrow or keep empty
             const tomorrow = new Date();
             tomorrow.setDate(tomorrow.getDate() + 1);
             pickupDateInput.value = tomorrow.toISOString().split('T')[0];
         }
         
-        // Initialize cart
         loadCart();
         loadUserRentals();
         
-        // Start checking rental status periodically
-        startRentalStatusChecker();
+        // Start auto-cancel check every 30 seconds
+        startAutoCancelChecker();
         
-        // Event listeners
         setupEventListeners();
     });
 
     function setupEventListeners() {
-        // Select All checkbox
         const selectAllCheckbox = document.getElementById('select-all-checkbox');
         if (selectAllCheckbox) {
             selectAllCheckbox.addEventListener('change', function() {
@@ -1461,14 +1754,12 @@
             });
         }
         
-        // Modal rental duration change
         document.querySelectorAll('#modal-body input[name="rental-duration"]').forEach(radio => {
             if (radio) {
                 radio.addEventListener('change', updateRentalModalSummary);
             }
         });
         
-        // Pickup date change
         const pickupDateInput = document.getElementById('pickup-date');
         if (pickupDateInput) {
             pickupDateInput.addEventListener('change', function() {
@@ -1476,7 +1767,6 @@
             });
         }
         
-        // Close modal when clicking outside
         const rentalModal = document.getElementById('rental-modal');
         if (rentalModal) {
             rentalModal.addEventListener('click', function(e) {
@@ -1486,7 +1776,6 @@
             });
         }
         
-        // Close cancel modal when clicking outside
         const cancelModal = document.getElementById('cancel-modal');
         if (cancelModal) {
             cancelModal.addEventListener('click', function(e) {
@@ -1496,7 +1785,6 @@
             });
         }
         
-        // Close delete modal when clicking outside
         const deleteModal = document.getElementById('delete-modal');
         if (deleteModal) {
             deleteModal.addEventListener('click', function(e) {
@@ -1505,73 +1793,929 @@
                 }
             });
         }
+        
+        const lateFeeModal = document.getElementById('late-fee-modal');
+        if (lateFeeModal) {
+            lateFeeModal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeLateFeeModal();
+                }
+            });
+        }
     }
 
-    // Start checking rental status periodically
-    function startRentalStatusChecker() {
-        // Check every 30 seconds for rental status updates
-        checkRentalStatusInterval = setInterval(async () => {
-            await checkAndUpdateRentalStatus();
-        }, 30000); // 30 seconds
+    // Start auto-cancel checker
+    function startAutoCancelChecker() {
+        // Check every 30 seconds
+        autoCancelInterval = setInterval(async () => {
+            await checkAndAutoCancelExpiredRentals();
+        }, 30000);
         
         // Also check immediately
         setTimeout(() => {
-            checkAndUpdateRentalStatus();
-        }, 5000); // Check after 5 seconds
+            checkAndAutoCancelExpiredRentals();
+        }, 5000);
     }
 
-    // Check rental status and auto-cancel if needed
-    async function checkAndUpdateRentalStatus() {
+    // NEW FUNCTION: Check and auto-cancel expired rentals
+    async function checkAndAutoCancelExpiredRentals() {
         try {
+            console.log('=== DEBUG: Checking for expired rentals ===');
             const token = localStorage.getItem('token');
             if (!token) return;
             
-            // Get updated rentals list
+            // Call the auto-cancel endpoint
+            const response = await fetch(`${API_BASE_URL}/rentals/check/auto-cancel`, {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+            
+            if (response.ok) {
+                const result = await response.json();
+                if (result.count > 0) {
+                    console.log(`Auto-cancelled ${result.count} expired rentals`);
+                    // Refresh rentals list if any were cancelled
+                    await loadUserRentals();
+                }
+            }
+        } catch (error) {
+            console.error('Error checking auto-cancel:', error);
+        }
+    }
+
+    // UPDATED LOAD USER RENTALS FUNCTION WITH LATE FEE CHECKING
+    async function loadUserRentals() {
+        try {
+            console.log('=== DEBUG: Loading rentals ===');
+            showLoading('rentals');
+            
+            const token = localStorage.getItem('token');
+            
+            // FIRST: Check for auto-cancel
+            await checkAndAutoCancelExpiredRentals();
+            
+            // THEN: Load rentals
             const response = await fetch(`${API_BASE_URL}/rentals`, {
                 headers: {
                     'Authorization': `Bearer ${token}`
                 }
             });
             
-            if (!response.ok) return;
+            if (response.status === 401) {
+                localStorage.removeItem('token');
+                window.location.href = '/login.html';
+                return;
+            }
+            
+            if (!response.ok) {
+                console.log('Rentals API error:', response.status);
+                userRentals = [];
+                renderUserRentals();
+                updateLateFeeSummary();
+                return;
+            }
             
             const rentals = await response.json();
+            console.log('Rentals data:', rentals);
+            userRentals = rentals || [];
             
-            // Check for rentals that need auto-cancellation
-            let needsUpdate = false;
+            // Check for rentals that should be auto-cancelled
+            checkForAutoCancelWarnings();
             
-            for (const rental of rentals) {
-                // Only check pending rentals
-                if (rental.status === 'pending') {
-                    if (rental.start_date) {
-                        const startDate = new Date(rental.start_date);
-                        const currentDate = new Date();
-                        const hoursSinceStart = (currentDate - startDate) / (1000 * 60 * 60);
-                        
-                        // If rental started more than 2 hours ago but still pending
-                        if (hoursSinceStart > 2) {
-                            console.log(`Rental ${rental.id} is pending but started ${hoursSinceStart.toFixed(1)} hours ago`);
-                            
-                            // Mark for auto-cancellation warning
-                            rental.auto_cancel = true;
-                            rental.auto_cancel_reason = `Equipment not picked up within 2 hours of start time`;
-                            needsUpdate = true;
-                        }
-                    }
-                }
-            }
+            // Check for overdue rentals and calculate late fees
+            checkForOverdueRentals();
             
-            // If any rentals need updates, refresh the display
-            if (needsUpdate) {
-                await loadUserRentals();
-            }
+            renderUserRentals();
+            updateLateFeeSummary();
             
         } catch (error) {
-            console.error('Error checking rental status:', error);
+            console.error('Error loading rentals:', error);
+            userRentals = [];
+            renderUserRentals();
+            updateLateFeeSummary();
+        } finally {
+            hideLoading('rentals');
         }
     }
 
-    // SIMPLIFIED LOAD CART FUNCTION
+    // NEW FUNCTION: Check for overdue rentals and calculate late fees
+    function checkForOverdueRentals() {
+        const now = new Date();
+        let totalLateFee = 0;
+        let totalOverdueDays = 0;
+        let overdueRentalsCount = 0;
+        
+        userRentals.forEach(rental => {
+            // Reset late fee properties
+            rental.is_overdue = false;
+            rental.days_overdue = 0;
+            rental.daily_late_fee = 0;
+            rental.total_late_fee = 0;
+            
+            // Check if rental is active and overdue
+            if ((rental.status === 'rented' || rental.status === 'active') && rental.due_date) {
+                const dueDate = new Date(rental.due_date);
+                const gracePeriod = new Date(dueDate.getTime() + (lateFeeConfig.grace_hours * 60 * 60 * 1000)); // 2 hours grace
+                
+                if (now > gracePeriod) {
+                    const timeOverdue = now - gracePeriod;
+                    const daysOverdue = Math.ceil(timeOverdue / (1000 * 60 * 60 * 24));
+                    
+                    if (daysOverdue > 0) {
+                        console.log('Rental is overdue! Days:', daysOverdue);
+                        
+                        // Calculate late fee - 100% of rental price per day
+                        const totalRentalAmount = rental.total_php || (rental.total_price_cents ? rental.total_price_cents / 100 : 0);
+                        const dailyFee = totalRentalAmount * (lateFeeConfig.daily_percentage / 100); // This is the full rental price
+                        const lateFee = dailyFee * daysOverdue;
+                        
+                        console.log(`Late fee calculation for rental ${rental.id}:`);
+                        console.log(`- Total rental amount: ₱${totalRentalAmount.toFixed(2)}`);
+                        console.log(`- Daily fee (100%): ₱${dailyFee.toFixed(2)}`);
+                        console.log(`- Days overdue: ${daysOverdue}`);
+                        console.log(`- Total late fee: ₱${lateFee.toFixed(2)}`);
+                        
+                        rental.is_overdue = true;
+                        rental.days_overdue = daysOverdue;
+                        rental.daily_late_fee = dailyFee;
+                        rental.total_late_fee = lateFee;
+                        
+                        totalLateFee += lateFee;
+                        totalOverdueDays += daysOverdue;
+                        overdueRentalsCount++;
+                    }
+                }
+            }
+        });
+        
+        // Store totals for summary display
+        window.totalLateFee = totalLateFee;
+        window.totalOverdueDays = totalOverdueDays;
+        window.overdueRentalsCount = overdueRentalsCount;
+        
+        console.log('Late fee totals:', {
+            overdueRentalsCount,
+            totalOverdueDays,
+            totalLateFee
+        });
+    }
+
+    // NEW FUNCTION: Update late fee summary section
+    function updateLateFeeSummary() {
+        const lateFeeSection = document.getElementById('lateFeeSummarySection');
+        const viewLateFeesBtn = document.getElementById('viewLateFeesBtn');
+        
+        if (window.overdueRentalsCount > 0) {
+            if (lateFeeSection) {
+                lateFeeSection.style.display = 'block';
+                document.getElementById('overdue-rental-count').textContent = window.overdueRentalsCount;
+                document.getElementById('total-overdue-days').textContent = `${window.totalOverdueDays} days`;
+                document.getElementById('total-late-fee').textContent = `₱${window.totalLateFee.toFixed(2)}`;
+            }
+            
+            if (viewLateFeesBtn) {
+                viewLateFeesBtn.style.display = 'flex';
+            }
+        } else {
+            if (lateFeeSection) {
+                lateFeeSection.style.display = 'none';
+            }
+            
+            if (viewLateFeesBtn) {
+                viewLateFeesBtn.style.display = 'none';
+            }
+        }
+    }
+
+    // NEW FUNCTION: Show late fee details
+    function showLateFeeDetails() {
+        const modalBody = document.getElementById('late-fee-body');
+        if (!modalBody) return;
+        
+        let html = '';
+        
+        if (window.overdueRentalsCount === 0) {
+            html = `
+                <div style="text-align: center; padding: 40px 20px;">
+                    <i class="fas fa-check-circle" style="font-size: 60px; color: #28a745; margin-bottom: 20px;"></i>
+                    <h4 style="color: var(--dark-text); margin-bottom: 15px;">No Late Fees</h4>
+                    <p style="color: #7f8c8d;">You don't have any overdue rentals or late fees.</p>
+                </div>
+            `;
+        } else {
+            html = `
+                <div style="margin-bottom: 25px;">
+                    <div class="late-fee-summary-item">
+                        <span><strong>Total Overdue Rentals:</strong></span>
+                        <span>${window.overdueRentalsCount}</span>
+                    </div>
+                    <div class="late-fee-summary-item">
+                        <span><strong>Total Days Overdue:</strong></span>
+                        <span>${window.totalOverdueDays} days</span>
+                    </div>
+                    <div class="late-fee-summary-item" style="border-bottom: none;">
+                        <span><strong>Total Late Fees:</strong></span>
+                        <span style="color: var(--late-fee-red); font-weight: 800;">₱${window.totalLateFee.toFixed(2)}</span>
+                    </div>
+                </div>
+                
+                <h4 style="color: var(--dark-text); margin-bottom: 15px; border-bottom: 2px solid #f1f1f1; padding-bottom: 10px;">
+                    <i class="fas fa-list"></i> Overdue Rentals
+                </h4>
+            `;
+            
+            // List all overdue rentals
+            userRentals.filter(r => r.is_overdue).forEach((rental, index) => {
+                const rentalId = rental.id ? rental.id.substring(0, 8) + '...' : 'Unknown';
+                const startDate = rental.start_date ? formatDate(rental.start_date) : 'N/A';
+                const dueDate = rental.due_date ? formatDate(rental.due_date) : 'N/A';
+                const totalAmount = rental.total_php || (rental.total_price_cents ? rental.total_price_cents / 100 : 0);
+                
+                html += `
+                    <div style="background: #f8f9fa; border-radius: 10px; padding: 15px; margin-bottom: 15px; border-left: 4px solid var(--late-fee-red);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <h5 style="color: var(--late-fee-red); margin: 0;">Rental #${rentalId}</h5>
+                            <span class="status-overdue">OVERDUE</span>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 15px;">
+                            <div>
+                                <small style="color: #7f8c8d;">Start Date</small>
+                                <div>${startDate}</div>
+                            </div>
+                            <div>
+                                <small style="color: #7f8c8d;">Due Date</small>
+                                <div>${dueDate}</div>
+                            </div>
+                            <div>
+                                <small style="color: #7f8c8d;">Days Overdue</small>
+                                <div style="color: var(--late-fee-red); font-weight: 600;">${rental.days_overdue} days</div>
+                            </div>
+                            <div>
+                                <small style="color: #7f8c8d;">Original Amount</small>
+                                <div>₱${totalAmount.toFixed(2)}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="late-fee-details">
+                            <div class="late-fee-item">
+                                <span class="late-fee-label">Daily Late Fee:</span>
+                                <span class="late-fee-value">₱${rental.daily_late_fee.toFixed(2)}/day</span>
+                            </div>
+                            <div class="late-fee-item">
+                                <span class="late-fee-label">Days Overdue:</span>
+                                <span class="late-fee-value">${rental.days_overdue} days</span>
+                            </div>
+                            <div class="late-fee-item late-fee-total">
+                                <span class="late-fee-label">Total Late Fee:</span>
+                                <span class="late-fee-value">₱${rental.total_late_fee.toFixed(2)}</span>
+                            </div>
+                        </div>
+                        
+                        ${index === 0 ? `
+                        <div class="payment-warning" style="margin-top: 15px;">
+                            <i class="fas fa-info-circle"></i>
+                            Late fees accumulate at 100% of rental price per day. Please return equipment immediately to avoid additional charges.
+                        </div>
+                        ` : ''}
+                    </div>
+                `;
+            });
+            
+            html += `
+                <div class="payment-warning" style="margin-top: 20px;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <strong>Important:</strong> Late fees must be paid at the rental office before you can make new rentals. Contact staff for payment options.
+                </div>
+            `;
+        }
+        
+        modalBody.innerHTML = html;
+        
+        const lateFeeModal = document.getElementById('late-fee-modal');
+        if (lateFeeModal) {
+            lateFeeModal.style.display = 'flex';
+        }
+    }
+
+    // NEW FUNCTION: Close late fee modal
+    function closeLateFeeModal() {
+        const lateFeeModal = document.getElementById('late-fee-modal');
+        if (lateFeeModal) {
+            lateFeeModal.style.display = 'none';
+        }
+    }
+
+    // UPDATED: Check for auto-cancel warnings
+    function checkForAutoCancelWarnings() {
+        const now = new Date();
+        
+        for (const rental of userRentals) {
+            if (rental.status === 'pending' && rental.start_date) {
+                const startDate = new Date(rental.start_date);
+                const hoursSinceStart = (now - startDate) / (1000 * 60 * 60);
+                
+                if (hoursSinceStart > 2) {
+                    rental.auto_cancel = true;
+                    rental.auto_cancel_reason = `Auto-cancelled: Not picked up within 2 hours`;
+                    rental.auto_cancel_hours = hoursSinceStart.toFixed(1);
+                } else if (hoursSinceStart > 1) {
+                    rental.auto_cancel_warning = true;
+                    rental.auto_cancel_warning_message = `Will auto-cancel in ${(2 - hoursSinceStart).toFixed(1)} hours if not picked up`;
+                    rental.auto_cancel_hours = hoursSinceStart.toFixed(1);
+                }
+            }
+        }
+    }
+
+    // UPDATED RENDER USER RENTALS FUNCTION WITH LATE FEE DISPLAY
+    function renderUserRentals() {
+        const container = document.getElementById('rentals-container');
+        if (!container) return;
+        
+        let activeRentals = userRentals.filter(rental => 
+            rental.status === 'pending' || 
+            rental.status === 'rented' ||
+            rental.status === 'cancelled' ||
+            rental.status === 'completed' ||
+            rental.status === 'returned'
+        );
+        
+        // Sort: overdue rentals first, then by date
+        activeRentals.sort((a, b) => {
+            // Overdue rentals come first
+            if (a.is_overdue && !b.is_overdue) return -1;
+            if (!a.is_overdue && b.is_overdue) return 1;
+            
+            // Then sort by date (newest first)
+            const dateA = new Date(a.created_at || a.start_date || 0);
+            const dateB = new Date(b.created_at || b.start_date || 0);
+            return dateB - dateA;
+        });
+        
+        const displayedRentals = activeRentals.slice(0, 5);
+        
+        if (displayedRentals.length === 0) {
+            container.innerHTML = `
+                <div class="empty-rentals">
+                    <i class="fas fa-calendar-alt"></i>
+                    <p>You don't have any active rentals</p>
+                    <p style="font-size: 14px;">Items you rent will appear here</p>
+                </div>
+            `;
+            return;
+        }
+        
+        let html = '';
+        displayedRentals.forEach(rental => {
+            let statusClass = '';
+            let statusText = '';
+            let statusDescription = '';
+            
+            // Check if rental should be auto-cancelled
+            if (rental.auto_cancel) {
+                statusClass = 'status-cancelled';
+                statusText = 'Auto-Cancelled';
+                statusDescription = rental.auto_cancel_reason || 'Automatically cancelled (not picked up within 2 hours)';
+                rental.status = 'cancelled'; // Override status for display
+            } else if (rental.is_overdue) {
+                statusClass = 'status-overdue';
+                statusText = 'OVERDUE';
+                statusDescription = `Equipment is ${rental.days_overdue} days overdue`;
+            } else {
+                switch(rental.status) {
+                    case 'pending':
+                        statusClass = 'status-pending';
+                        statusText = 'Pending Pickup';
+                        statusDescription = 'Waiting for staff approval and pickup';
+                        break;
+                    case 'rented':
+                        statusClass = 'status-rented';
+                        statusText = 'Rented';
+                        statusDescription = 'Equipment is currently rented';
+                        break;
+                    case 'cancelled':
+                        statusClass = 'status-cancelled';
+                        statusText = 'Cancelled';
+                        statusDescription = rental.cancelled_reason || 'Rental was cancelled';
+                        break;
+                    case 'completed':
+                    case 'returned':
+                        statusClass = 'status-returned';
+                        statusText = 'Returned';
+                        statusDescription = 'Equipment has been returned';
+                        break;
+                    default:
+                        statusClass = 'status-pending';
+                        statusText = 'Pending';
+                        statusDescription = 'Waiting for processing';
+                }
+            }
+            
+            const startDate = rental.start_date ? formatDate(rental.start_date) : 'Not started';
+            const dueDate = rental.due_date ? formatDate(rental.due_date) : 'Not set';
+            const totalAmount = rental.total_php || 0;
+            const durationDays = rental.duration_days || 1;
+            
+            let rentalId = 'Unknown';
+            if (rental.id) {
+                rentalId = rental.id.length > 8 ? rental.id.substring(0, 8) + '...' : rental.id;
+            } else if (rental.rental_id) {
+                rentalId = rental.rental_id.length > 8 ? rental.rental_id.substring(0, 8) + '...' : rental.rental_id;
+            }
+            
+            // Check rental conditions
+            const canCancel = rental.status === 'pending' && !rental.returned && !rental.auto_cancel;
+            const canDelete = (rental.status === 'cancelled' || rental.status === 'completed' || rental.status === 'returned') && !rental.auto_cancel;
+            const isAutoCancel = rental.auto_cancel;
+            const isAutoCancelWarning = rental.auto_cancel_warning;
+            
+            // Add overdue class to rental item
+            const rentalClass = rental.is_overdue ? 'rental-item overdue-rental' : 'rental-item';
+            
+            html += `
+                <div class="${rentalClass}">
+                    <div class="rental-header">
+                        <div class="rental-title">Rental #${rentalId}</div>
+                        <span class="rental-status ${statusClass}">${statusText}</span>
+                    </div>
+                    
+                    <div class="rental-details">
+                        <div class="rental-detail-item">
+                            <span class="detail-label">Start Date</span>
+                            <span class="detail-value">${startDate}</span>
+                        </div>
+                        <div class="rental-detail-item">
+                            <span class="detail-label">Duration</span>
+                            <span class="detail-value">${durationDays} day${durationDays > 1 ? 's' : ''}</span>
+                        </div>
+                        <div class="rental-detail-item">
+                            <span class="detail-label">Due Date</span>
+                            <span class="detail-value" style="${rental.is_overdue ? 'color: var(--late-fee-red); font-weight: 700;' : ''}">${dueDate}</span>
+                        </div>
+                        <div class="rental-detail-item">
+                            <span class="detail-label">Total Cost</span>
+                            <span class="detail-value" style="color: var(--secondary-orange);">P${totalAmount.toFixed(2)}</span>
+                        </div>
+                    </div>
+            `;
+            
+            if (rental.items && rental.items.length > 0) {
+                html += `<div class="rental-items-list">`;
+                rental.items.forEach(item => {
+                    const equipmentName = item.equipment_name || `Equipment ${item.equipment_id}`;
+                    const itemPrice = item.price_php || 0;
+                    const quantity = item.quantity || 1;
+                    const itemTotal = itemPrice * quantity * durationDays;
+                    
+                    html += `
+                        <div class="rental-item-row">
+                            <span class="rental-item-name">${equipmentName}</span>
+                            <span class="rental-item-quantity">Qty: ${quantity}</span>
+                            <span class="rental-item-price">P${itemTotal.toFixed(2)}</span>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+            
+            // Show late fee information if rental is overdue
+            if (rental.is_overdue) {
+                html += `
+                    <div class="late-fee-notification">
+                        <h5><i class="fas fa-exclamation-triangle"></i> LATE FEES APPLY</h5>
+                        <div class="late-fee-details">
+                            <div class="late-fee-item">
+                                <span class="late-fee-label">Days Overdue:</span>
+                                <span class="late-fee-value">${rental.days_overdue} days</span>
+                            </div>
+                            <div class="late-fee-item">
+                                <span class="late-fee-label">Daily Late Fee:</span>
+                                <span class="late-fee-value">₱${rental.daily_late_fee.toFixed(2)}/day</span>
+                            </div>
+                            <div class="late-fee-item late-fee-total">
+                                <span class="late-fee-label">Total Late Fee:</span>
+                                <span class="late-fee-value">₱${rental.total_late_fee.toFixed(2)}</span>
+                            </div>
+                        </div>
+                        <div class="payment-warning" style="margin-top: 10px;">
+                            <i class="fas fa-info-circle"></i>
+                            Late fees accumulate at 100% of rental price per day. Return equipment immediately to avoid additional charges.
+                        </div>
+                    </div>
+                `;
+            } else {
+                html += `
+                    <div class="rental-status-info">
+                        <i class="fas fa-info-circle"></i> ${statusDescription}
+                    </div>
+                `;
+            }
+            
+            if (isAutoCancelWarning && rental.status === 'pending') {
+                const startDateTime = rental.start_date ? new Date(rental.start_date) : null;
+                const now = new Date();
+                const hoursSinceStart = startDateTime ? (now - startDateTime) / (1000 * 60 * 60) : 0;
+                
+                html += `
+                    <div class="pickup-instructions">
+                        <h5><i class="fas fa-exclamation-triangle"></i> Important Notice</h5>
+                        <p>This rental started ${hoursSinceStart.toFixed(1)} hours ago but hasn't been picked up yet.</p>
+                        <p><strong>Will auto-cancel in ${Math.max(0, (2 - hoursSinceStart).toFixed(1))} hours if not picked up.</strong></p>
+                        <ul>
+                            <li>Please pick up equipment from the rental office</li>
+                            <li>Bring your student ID and rental confirmation</li>
+                            <li>Contact staff if you need assistance</li>
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            if (isAutoCancel) {
+                html += `
+                    <div style="background: #f8d7da; padding: 12px 15px; margin-top: 15px; border-radius: 8px; border-left: 4px solid #721c24;">
+                        <h5 style="color: #721c24; margin-bottom: 5px;">
+                            <i class="fas fa-ban"></i> Auto-Cancelled
+                        </h5>
+                        <p style="color: #721c24; margin: 0; font-size: 14px;">
+                            This rental was automatically cancelled because it wasn't picked up within 2 hours of the start time.
+                        </p>
+                        <p style="color: #721c24; margin: 5px 0 0 0; font-size: 14px;">
+                            <strong>Hours past pickup time:</strong> ${rental.auto_cancel_hours || '2+'} hours
+                        </p>
+                    </div>
+                `;
+            }
+            
+            // Only show buttons if canCancel or canDelete
+            if (canCancel || canDelete) {
+                html += `<div class="rental-actions">`;
+                
+                if (canCancel) {
+                    html += `
+                        <button class="cancel-rental-btn" onclick="openCancelModal('${rental.id || rental.rental_id}')">
+                            <i class="fas fa-times-circle"></i> Cancel Rental
+                        </button>
+                    `;
+                }
+                
+                if (canDelete) {
+                    html += `
+                        <button class="delete-rental-btn" onclick="openDeleteModal('${rental.id || rental.rental_id}', '${rental.status}')">
+                            <i class="fas fa-trash-alt"></i> Delete Rental
+                        </button>
+                    `;
+                }
+                
+                html += `</div>`;
+            }
+            
+            // If overdue, show pay late fee button (if we had a payment system)
+            if (rental.is_overdue) {
+                html += `
+                    <button class="pay-latefee-btn" onclick="payLateFee('${rental.id || rental.rental_id}')">
+                        <i class="fas fa-money-bill-wave"></i> Pay Late Fees at Office
+                    </button>
+                `;
+            }
+            
+            html += `</div>`;
+        });
+        
+        container.innerHTML = html;
+    }
+
+    // NEW FUNCTION: Show pay late fee message
+    function payLateFee(rentalId) {
+        alert('To pay late fees, please visit the rental office with your student ID and rental confirmation.\n\nLate fees must be settled before you can make new rentals.');
+    }
+
+    // The rest of the functions remain the same...
+    // ... (keep all existing functions: openCancelModal, closeCancelModal, openDeleteModal, closeDeleteModal, 
+    // confirmCancelRental, confirmDeleteRental, loadCart, fetchEquipmentDetailsForCart, renderCartItems, 
+    // toggleItemSelection, updateSelectedCount, openRentalModal, openBulkRentalModal, updateRentalModalSummary, 
+    // confirmRental, closeRentalModal, updateQuantity, removeItemCompletely, removeSelectedItems, 
+    // updateCartCount, showMessage, showLoading, hideLoading, formatDate, calculateEndDate) ...
+
+    // OPEN CANCEL MODAL
+    function openCancelModal(rentalId) {
+        rentalToCancel = rentalId;
+        
+        const rental = userRentals.find(r => (r.id === rentalId) || (r.rental_id === rentalId));
+        
+        if (!rental) {
+            showMessage('Rental not found', true);
+            return;
+        }
+        
+        const modalTitle = document.getElementById('cancel-modal-title');
+        const modalMessage = document.getElementById('cancel-modal-message');
+        
+        if (modalTitle && modalMessage) {
+            modalTitle.textContent = 'Cancel Rental #' + rentalId;
+            
+            let equipmentList = '';
+            if (rental.items && rental.items.length > 0) {
+                rental.items.forEach((item, index) => {
+                    const equipmentName = item.equipment_name || `Equipment ${item.equipment_id}`;
+                    const quantity = item.quantity || 1;
+                    equipmentList += `${index > 0 ? ', ' : ''}${equipmentName} (Qty: ${quantity})`;
+                });
+            }
+            
+            modalMessage.innerHTML = `
+                Are you sure you want to cancel this rental?<br><br>
+                <strong>Rental Details:</strong><br>
+                • Start Date: ${rental.start_date ? formatDate(rental.start_date) : 'N/A'}<br>
+                • Status: ${rental.status}<br>
+                • Duration: ${rental.duration_days || 1} day${rental.duration_days > 1 ? 's' : ''}<br>
+                • Equipment: ${equipmentList || 'No equipment'}<br><br>
+                <small style="color: #dc3545;">
+                    <i class="fas fa-exclamation-triangle"></i> Note: Cancelling a rental cannot be undone.
+                </small>
+            `;
+        }
+        
+        const cancelModal = document.getElementById('cancel-modal');
+        if (cancelModal) {
+            cancelModal.style.display = 'flex';
+        }
+    }
+
+    // Close cancel modal
+    function closeCancelModal() {
+        rentalToCancel = null;
+        const cancelModal = document.getElementById('cancel-modal');
+        if (cancelModal) {
+            cancelModal.style.display = 'none';
+        }
+        
+        const confirmCancelBtn = document.getElementById('confirm-cancel-btn');
+        if (confirmCancelBtn) {
+            confirmCancelBtn.disabled = false;
+            confirmCancelBtn.innerHTML = '<i class="fas fa-trash"></i> Yes, Cancel';
+        }
+    }
+
+    // OPEN DELETE MODAL
+    function openDeleteModal(rentalId, rentalStatus = 'cancelled') {
+        rentalToDelete = rentalId;
+        
+        const rental = userRentals.find(r => (r.id === rentalId) || (r.rental_id === rentalId));
+        
+        if (!rental) {
+            showMessage('Rental not found', true);
+            return;
+        }
+        
+        const canDeleteStatuses = ['cancelled', 'completed', 'returned'];
+        if (!canDeleteStatuses.includes(rental.status)) {
+            showMessage(`Cannot delete rental with status: ${rental.status}. Only cancelled, completed, or returned rentals can be deleted.`, true);
+            return;
+        }
+        
+        const modalTitle = document.getElementById('delete-modal-title');
+        const modalMessage = document.getElementById('delete-modal-message');
+        
+        if (modalTitle && modalMessage) {
+            const statusText = rental.status.charAt(0).toUpperCase() + rental.status.slice(1);
+            const shortRentalId = rentalId.length > 8 ? rentalId.substring(0, 8) + '...' : rentalId;
+            modalTitle.textContent = `Delete ${statusText} Rental`;
+            
+            let equipmentList = '';
+            if (rental.items && rental.items.length > 0) {
+                rental.items.forEach((item, index) => {
+                    const equipmentName = item.equipment_name || `Equipment ${item.equipment_id}`;
+                    const quantity = item.quantity || 1;
+                    equipmentList += `${index > 0 ? ', ' : ''}${equipmentName} (Qty: ${quantity})`;
+                });
+            }
+            
+            const statusDescription = rental.status === 'cancelled' 
+                ? 'This rental was cancelled and is no longer active.' 
+                : 'This rental has been completed and returned.';
+            
+            modalMessage.innerHTML = `
+                Are you sure you want to delete rental #${shortRentalId}?<br><br>
+                <strong>Rental Details:</strong><br>
+                • Status: <span style="color: ${rental.status === 'cancelled' ? '#dc3545' : '#28a745'}">${rental.status.toUpperCase()}</span><br>
+                • Start Date: ${rental.start_date ? formatDate(rental.start_date) : 'N/A'}<br>
+                • Duration: ${rental.duration_days || 1} day${rental.duration_days > 1 ? 's' : ''}<br>
+                • Equipment: ${equipmentList || 'No equipment'}<br>
+                • Total Cost: P${rental.total_php ? rental.total_php.toFixed(2) : '0.00'}<br><br>
+                <div style="background: #fff3cd; padding: 10px; border-radius: 5px; margin: 10px 0; border-left: 4px solid #ffc107;">
+                    <p style="color: #856404; margin: 0; font-size: 14px;">
+                        <i class="fas fa-info-circle"></i> ${statusDescription}
+                    </p>
+                </div>
+                <small style="color: #dc3545;">
+                    <i class="fas fa-exclamation-triangle"></i> <strong>Warning:</strong> This action cannot be undone. The rental will be permanently removed from the database.
+                </small>
+            `;
+        }
+        
+        const deleteModal = document.getElementById('delete-modal');
+        if (deleteModal) {
+            deleteModal.style.display = 'flex';
+        }
+    }
+
+    // Close delete modal
+    function closeDeleteModal() {
+        rentalToDelete = null;
+        const deleteModal = document.getElementById('delete-modal');
+        if (deleteModal) {
+            deleteModal.style.display = 'none';
+        }
+        
+        const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+        if (confirmDeleteBtn) {
+            confirmDeleteBtn.disabled = false;
+            confirmDeleteBtn.innerHTML = '<i class="fas fa-trash"></i> Yes, Delete';
+        }
+    }
+
+    // CONFIRM CANCEL RENTAL
+    async function confirmCancelRental() {
+        if (!rentalToCancel) {
+            showMessage('No rental selected for cancellation', true);
+            return;
+        }
+        
+        try {
+            const confirmCancelBtn = document.getElementById('confirm-cancel-btn');
+            if (confirmCancelBtn) {
+                confirmCancelBtn.disabled = true;
+                confirmCancelBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Cancelling...';
+            }
+            
+            const token = localStorage.getItem('token');
+            
+            const rental = userRentals.find(r => (r.id === rentalToCancel) || (r.rental_id === rentalToCancel));
+            
+            if (!rental) {
+                throw new Error('Rental not found in your list');
+            }
+            
+            if (rental.status !== 'pending') {
+                throw new Error('Can only cancel pending rentals');
+            }
+            
+            if (rental.returned) {
+                throw new Error('This rental has already been returned');
+            }
+            
+            console.log('Cancelling rental:', rentalToCancel);
+            
+            const response = await fetch(`${API_BASE_URL}/rentals/${rentalToCancel}/cancel`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    reason: "Cancelled by student"
+                })
+            });
+            
+            console.log('Cancel response status:', response.status);
+            
+            if (response.ok) {
+                const result = await response.json();
+                console.log('Cancel successful:', result);
+                
+                closeCancelModal();
+                showMessage('Rental cancelled successfully!', false, true);
+                
+                const rentalIndex = userRentals.findIndex(r => (r.id === rentalToCancel) || (r.rental_id === rentalToCancel));
+                if (rentalIndex !== -1) {
+                    userRentals[rentalIndex].status = 'cancelled';
+                    userRentals[rentalIndex].cancelled_reason = 'Cancelled by student';
+                    renderUserRentals();
+                }
+                
+                setTimeout(() => {
+                    loadUserRentals();
+                }, 1000);
+                
+            } else {
+                let errorMessage = 'Failed to cancel rental';
+                try {
+                    const errorData = await response.json();
+                    console.log('Error response:', errorData);
+                    
+                    if (errorData.detail) {
+                        errorMessage = errorData.detail;
+                    }
+                } catch (e) {
+                    errorMessage = `Error ${response.status}: ${response.statusText}`;
+                }
+                
+                throw new Error(errorMessage);
+            }
+            
+        } catch (error) {
+            console.error('Error cancelling rental:', error);
+            showMessage('Failed to cancel rental: ' + error.message, true);
+            
+            const confirmCancelBtn = document.getElementById('confirm-cancel-btn');
+            if (confirmCancelBtn) {
+                confirmCancelBtn.disabled = false;
+                confirmCancelBtn.innerHTML = '<i class="fas fa-trash"></i> Yes, Cancel';
+            }
+        }
+    }
+
+    // CONFIRM DELETE RENTAL
+    async function confirmDeleteRental() {
+        if (!rentalToDelete) {
+            showMessage('No rental selected for deletion', true);
+            return;
+        }
+        
+        try {
+            const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+            if (confirmDeleteBtn) {
+                confirmDeleteBtn.disabled = true;
+                confirmDeleteBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Deleting...';
+            }
+            
+            const token = localStorage.getItem('token');
+            
+            const rentalIndex = userRentals.findIndex(r => (r.id === rentalToDelete) || (r.rental_id === rentalToDelete));
+            
+            if (rentalIndex === -1) {
+                throw new Error('Rental not found in your list');
+            }
+            
+            const rental = userRentals[rentalIndex];
+            
+            const canDeleteStatuses = ['cancelled', 'completed', 'returned'];
+            if (!canDeleteStatuses.includes(rental.status)) {
+                throw new Error('Can only delete cancelled, completed, or returned rentals');
+            }
+            
+            console.log('Deleting rental from database:', rentalToDelete, 'Status:', rental.status);
+            
+            const deleteEndpoint = `${API_BASE_URL}/rentals/${rentalToDelete}`;
+            
+            console.log('Calling DELETE endpoint:', deleteEndpoint);
+            
+            const response = await fetch(deleteEndpoint, {
+                method: 'DELETE',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                }
+            });
+            
+            console.log('Delete response status:', response.status);
+            
+            if (response.ok) {
+                const result = await response.json();
+                console.log('Delete successful:', result);
+                
+                closeDeleteModal();
+                userRentals.splice(rentalIndex, 1);
+                renderUserRentals();
+                showMessage('Rental deleted successfully!', false, true);
+                
+            } else {
+                let errorMessage = 'Failed to delete rental';
+                try {
+                    const errorData = await response.json();
+                    console.log('Error response:', errorData);
+                    
+                    if (errorData.detail) {
+                        errorMessage = errorData.detail;
+                    }
+                    
+                    if (response.status === 405) {
+                        errorMessage = 'Delete not supported by server. Please add DELETE endpoint to backend first.';
+                    }
+                } catch (e) {
+                    errorMessage = `Error ${response.status}: ${response.statusText}`;
+                }
+                
+                throw new Error(errorMessage);
+            }
+            
+        } catch (error) {
+            console.error('Error deleting rental:', error);
+            
+            closeDeleteModal();
+            showMessage('Failed to delete rental: ' + error.message, true);
+            
+            const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+            if (confirmDeleteBtn) {
+                confirmDeleteBtn.disabled = false;
+                confirmDeleteBtn.innerHTML = '<i class="fas fa-trash"></i> Yes, Delete';
+            }
+        }
+    }
+
+    // LOAD CART FUNCTION
     async function loadCart() {
         try {
             console.log('=== DEBUG: Loading cart ===');
@@ -1604,7 +2748,8 @@
             console.log('Cart data:', cart);
             cartItems = cart.items || [];
             
-            // Update UI
+            await fetchEquipmentDetailsForCart();
+            
             updateCartCount();
             renderCartItems();
             
@@ -1616,69 +2761,72 @@
         }
     }
 
-    // SIMPLIFIED LOAD RENTALS FUNCTION
-    async function loadUserRentals() {
+    // FETCH EQUIPMENT DETAILS
+    async function fetchEquipmentDetailsForCart() {
         try {
-            console.log('=== DEBUG: Loading rentals ===');
-            showLoading('rentals');
-            
             const token = localStorage.getItem('token');
-            const response = await fetch(`${API_BASE_URL}/rentals`, {
-                headers: {
-                    'Authorization': `Bearer ${token}`
+            equipmentDetails = {};
+            
+            const uniqueEquipmentIds = [...new Set(cartItems.map(item => item.equipment_id))];
+            
+            console.log('Fetching details for equipment IDs:', uniqueEquipmentIds);
+            
+            for (const equipmentId of uniqueEquipmentIds) {
+                try {
+                    const response = await fetch(`${API_BASE_URL}/equipment/${equipmentId}`, {
+                        headers: {
+                            'Authorization': `Bearer ${token}`
+                        }
+                    });
+                    
+                    if (response.ok) {
+                        const equipment = await response.json();
+                        equipmentDetails[equipmentId] = equipment;
+                        console.log(`Loaded equipment ${equipmentId}:`, equipment.name);
+                    } else {
+                        console.warn(`Failed to load equipment ${equipmentId}:`, response.status);
+                        equipmentDetails[equipmentId] = {
+                            id: equipmentId,
+                            name: `Equipment ${equipmentId}`,
+                            category: 'Unknown Category',
+                            price_php: 100.00,
+                            description: 'Description not available',
+                            image_urls: []
+                        };
+                    }
+                } catch (error) {
+                    console.error(`Error fetching equipment ${equipmentId}:`, error);
+                    equipmentDetails[equipmentId] = {
+                        id: equipmentId,
+                        name: `Equipment ${equipmentId}`,
+                        category: 'Unknown Category',
+                        price_php: 100.00,
+                        description: 'Description not available',
+                        image_urls: []
+                    };
                 }
-            });
-            
-            if (response.status === 401) {
-                localStorage.removeItem('token');
-                window.location.href = '/login.html';
-                return;
             }
             
-            if (!response.ok) {
-                console.log('Rentals API error:', response.status);
-                userRentals = [];
-                renderUserRentals();
-                return;
-            }
-            
-            const rentals = await response.json();
-            console.log('Rentals data:', rentals);
-            userRentals = rentals || [];
-            
-            // Check for auto-cancel warnings
-            checkForAutoCancelWarnings();
-            
-            // Render rentals
-            renderUserRentals();
+            console.log('Equipment details loaded:', equipmentDetails);
             
         } catch (error) {
-            console.error('Error loading rentals:', error);
-            userRentals = [];
-            renderUserRentals();
-        } finally {
-            hideLoading('rentals');
-        }
-    }
-
-    // Check for auto-cancel warnings
-    function checkForAutoCancelWarnings() {
-        const now = new Date();
-        
-        for (const rental of userRentals) {
-            if (rental.status === 'pending' && rental.start_date) {
-                const startDate = new Date(rental.start_date);
-                const hoursSinceStart = (now - startDate) / (1000 * 60 * 60);
-                
-                if (hoursSinceStart > 2) {
-                    rental.auto_cancel = true;
-                    rental.auto_cancel_reason = `Will auto-cancel in ${Math.max(0, (2 - hoursSinceStart).toFixed(1))} hours if not picked up`;
+            console.error('Error fetching equipment details:', error);
+            cartItems.forEach(item => {
+                if (!equipmentDetails[item.equipment_id]) {
+                    equipmentDetails[item.equipment_id] = {
+                        id: item.equipment_id,
+                        name: `Equipment ${item.equipment_id}`,
+                        category: 'Unknown Category',
+                        price_php: 100.00,
+                        description: 'Description not available',
+                        image_urls: []
+                    };
                 }
-            }
+            });
         }
     }
 
-    // SIMPLIFIED RENDER CART ITEMS
+    // RENDER CART ITEMS
     function renderCartItems() {
         const container = document.getElementById('cart-items-container');
         if (!container) return;
@@ -1709,6 +2857,17 @@
         let html = '';
         cartItems.forEach(item => {
             const isChecked = selectedItems.has(item.equipment_id) ? 'checked' : '';
+            const equipment = equipmentDetails[item.equipment_id] || {
+                name: `Equipment ${item.equipment_id}`,
+                category: 'General Category',
+                price_php: 100.00,
+                description: 'No description available',
+                image_urls: []
+            };
+            
+            const imageUrl = equipment.image_urls && equipment.image_urls.length > 0 
+                ? `${API_BASE_URL}${equipment.image_urls[0]}` 
+                : 'https://cdn-icons-png.flaticon.com/512/2940/2940653.png';
             
             html += `
                 <div class="cart-item" id="item-${item.equipment_id}">
@@ -1717,18 +2876,22 @@
                                ${isChecked} onchange="toggleItemSelection('${item.equipment_id}')">
                     </div>
                     <div class="item-content">
-                        <div class="item-info">
-                            <h4>Equipment ${item.equipment_id}</h4>
-                            <p>General Category</p>
-                            <p class="item-price">P100.00 per day</p>
-                            <div class="item-quantity">
-                                <button class="quantity-btn" onclick="updateQuantity('${item.equipment_id}', ${item.quantity - 1})">
-                                    <i class="fas fa-minus"></i>
-                                </button>
-                                <span class="quantity-value">${item.quantity}</span>
-                                <button class="quantity-btn" onclick="updateQuantity('${item.equipment_id}', ${item.quantity + 1})">
-                                    <i class="fas fa-plus"></i>
-                                </button>
+                        <div class="item-info-with-image">
+                            <img src="${imageUrl}" alt="${equipment.name}" class="equipment-image" 
+                                 onerror="this.src='https://cdn-icons-png.flaticon.com/512/2940/2940653.png'">
+                            <div class="equipment-details">
+                                <h4>${equipment.name}</h4>
+                                <p>${equipment.category || 'General Category'}</p>
+                                <p class="item-price">P${equipment.price_php ? equipment.price_php.toFixed(2) : '100.00'} per day</p>
+                                <div class="item-quantity">
+                                    <button class="quantity-btn" onclick="updateQuantity('${item.equipment_id}', ${item.quantity - 1})">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <span class="quantity-value">${item.quantity}</span>
+                                    <button class="quantity-btn" onclick="updateQuantity('${item.equipment_id}', ${item.quantity + 1})">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
                             </div>
                         </div>
                         <div class="item-actions">
@@ -1747,611 +2910,6 @@
         container.innerHTML = html;
     }
 
-    // UPDATED RENDER USER RENTALS FUNCTION - WITH DELETE BUTTON FOR CANCELLED RENTALS
-    function renderUserRentals() {
-        const container = document.getElementById('rentals-container');
-        if (!container) return;
-        
-        // Filter to show only active, pending, and recently cancelled rentals
-        let activeRentals = userRentals.filter(rental => 
-            rental.status === 'pending' || 
-            rental.status === 'rented' ||
-            rental.status === 'cancelled'
-        );
-        
-        console.log('All active rentals before sorting:', activeRentals);
-        
-        // Enhanced sorting: newest first based on multiple date fields
-        activeRentals.sort((a, b) => {
-            // Extract dates in order of preference
-            const getDate = (rental) => {
-                // Try created_date first (when rental was created)
-                if (rental.created_date) return new Date(rental.created_date);
-                // Then created_at (alternative field name)
-                if (rental.created_at) return new Date(rental.created_at);
-                // Then start_date (when rental starts)
-                if (rental.start_date) return new Date(rental.start_date);
-                // Then due_date (when rental ends)
-                if (rental.due_date) return new Date(rental.due_date);
-                // Then any other timestamp
-                if (rental.timestamp) return new Date(rental.timestamp);
-                // Fallback to current time if no date found
-                return new Date(0);
-            };
-            
-            const dateA = getDate(a);
-            const dateB = getDate(b);
-            
-            console.log(`Comparing dates: A=${dateA}, B=${dateB}, A-B=${dateB - dateA}`);
-            
-            // Sort descending (newest first)
-            return dateB - dateA;
-        });
-        
-        // Debug: log sorted results
-        console.log('Sorted rentals:', activeRentals.map(r => ({
-            id: r.id || r.rental_id,
-            status: r.status,
-            date: r.created_date || r.start_date || 'no date'
-        })));
-        
-        // Take only first 5 rentals for display
-        const displayedRentals = activeRentals.slice(0, 5);
-        
-        console.log('Rentals to display (sorted):', displayedRentals);
-        
-        if (displayedRentals.length === 0) {
-            container.innerHTML = `
-                <div class="empty-rentals">
-                    <i class="fas fa-calendar-alt"></i>
-                    <p>You don't have any active rentals</p>
-                    <p style="font-size: 14px;">Items you rent will appear here</p>
-                </div>
-            `;
-            return;
-        }
-        
-        let html = '';
-        displayedRentals.forEach(rental => {
-            // Get status class and display text
-            let statusClass = '';
-            let statusText = '';
-            let statusDescription = '';
-            
-            switch(rental.status) {
-                case 'pending':
-                    statusClass = 'status-pending';
-                    statusText = 'Pending Pickup';
-                    statusDescription = 'Waiting for staff approval and pickup';
-                    break;
-                case 'rented':
-                    statusClass = 'status-rented';
-                    statusText = 'Rented';
-                    statusDescription = 'Equipment is currently rented';
-                    break;
-                case 'cancelled':
-                    statusClass = 'status-cancelled';
-                    statusText = 'Cancelled';
-                    statusDescription = rental.cancelled_reason || 'Rental was cancelled';
-                    break;
-                default:
-                    statusClass = 'status-pending';
-                    statusText = 'Pending';
-                    statusDescription = 'Waiting for processing';
-            }
-            
-            // Format dates
-            const startDate = rental.start_date ? formatDate(rental.start_date) : 'Not started';
-            const dueDate = rental.due_date ? formatDate(rental.due_date) : 'Not set';
-            
-            // Calculate total cost
-            const totalCost = rental.total_php || 0;
-            
-            // Get rental duration
-            const durationDays = rental.duration_days || 1;
-            
-            // Get rental ID (use id, rental_id, or generate a short version)
-            let rentalId = 'Unknown';
-            if (rental.id) {
-                rentalId = rental.id.length > 8 ? rental.id.substring(0, 8) + '...' : rental.id;
-            } else if (rental.rental_id) {
-                rentalId = rental.rental_id.length > 8 ? rental.rental_id.substring(0, 8) + '...' : rental.rental_id;
-            }
-            
-            // Check rental conditions for actions
-            const canCancel = rental.status === 'pending' && !rental.returned;
-            const canReturn = rental.status === 'rented' && !rental.returned;
-            const canDelete = rental.status === 'cancelled';
-            const isAutoCancel = rental.auto_cancel;
-            
-            html += `
-                <div class="rental-item">
-                    <div class="rental-header">
-                        <div class="rental-title">Rental #${rentalId}</div>
-                        <span class="rental-status ${statusClass}">${statusText}</span>
-                    </div>
-                    
-                    <div class="rental-details">
-                        <div class="rental-detail-item">
-                            <span class="detail-label">Start Date</span>
-                            <span class="detail-value">${startDate}</span>
-                        </div>
-                        <div class="rental-detail-item">
-                            <span class="detail-label">Duration</span>
-                            <span class="detail-value">${durationDays} day${durationDays > 1 ? 's' : ''}</span>
-                        </div>
-                        <div class="rental-detail-item">
-                            <span class="detail-label">Due Date</span>
-                            <span class="detail-value">${dueDate}</span>
-                        </div>
-                        <div class="rental-detail-item">
-                            <span class="detail-label">Total Cost</span>
-                            <span class="detail-value" style="color: var(--secondary-orange);">P${totalCost.toFixed(2)}</span>
-                        </div>
-                    </div>
-            `;
-            
-            // Show equipment items
-            if (rental.items && rental.items.length > 0) {
-                html += `<div class="rental-items-list">`;
-                rental.items.forEach(item => {
-                    const equipmentName = item.equipment_name || `Equipment ${item.equipment_id}`;
-                    const itemPrice = item.price_php || 0;
-                    const quantity = item.quantity || 1;
-                    const itemTotal = itemPrice * quantity * durationDays;
-                    
-                    html += `
-                        <div class="rental-item-row">
-                            <span class="rental-item-name">${equipmentName}</span>
-                            <span class="rental-item-quantity">Qty: ${quantity}</span>
-                            <span class="rental-item-price">P${itemTotal.toFixed(2)}</span>
-                        </div>
-                    `;
-                });
-                html += `</div>`;
-            }
-            
-            // Show status description
-            html += `
-                    <div class="rental-status-info">
-                        <i class="fas fa-info-circle"></i> ${statusDescription}
-                    </div>
-            `;
-            
-            // Show auto-cancel warning if applicable
-            if (isAutoCancel && rental.status === 'pending') {
-                const startDateTime = rental.start_date ? new Date(rental.start_date) : null;
-                const now = new Date();
-                const hoursSinceStart = startDateTime ? (now - startDateTime) / (1000 * 60 * 60) : 0;
-                
-                if (hoursSinceStart > 1) {
-                    html += `
-                        <div class="pickup-instructions">
-                            <h5><i class="fas fa-exclamation-triangle"></i> Important Notice</h5>
-                            <p>This rental started ${hoursSinceStart.toFixed(1)} hours ago but hasn't been picked up yet.</p>
-                            <p><strong>Will auto-cancel in ${Math.max(0, (2 - hoursSinceStart).toFixed(1))} hours if not picked up.</strong></p>
-                            <ul>
-                                <li>Please pick up equipment from the rental office</li>
-                                <li>Bring your student ID and rental confirmation</li>
-                                <li>Contact staff if you need assistance</li>
-                            </ul>
-                        </div>
-                    `;
-                }
-            }
-            
-            // Add action buttons
-            if (canCancel || canReturn || canDelete) {
-                html += `<div class="rental-actions">`;
-                
-                if (canCancel) {
-                    html += `
-                        <button class="cancel-rental-btn" onclick="openCancelModal('${rental.id || rental.rental_id}')">
-                            <i class="fas fa-times-circle"></i> Cancel Rental
-                        </button>
-                    `;
-                }
-                
-                if (canReturn) {
-                    html += `
-                        <button class="return-rental-btn" onclick="returnRental('${rental.id || rental.rental_id}')">
-                            <i class="fas fa-undo"></i> Return Equipment
-                        </button>
-                    `;
-                }
-                
-                if (canDelete) {
-                    html += `
-                        <button class="delete-rental-btn" onclick="openDeleteModal('${rental.id || rental.rental_id}')">
-                            <i class="fas fa-trash-alt"></i> Delete Rental
-                        </button>
-                    `;
-                }
-                
-                html += `</div>`;
-            } else if (rental.status === 'cancelled') {
-                html += `
-                    <div style="margin-top: 15px; text-align: center;">
-                        <p style="color: #721c24; font-size: 14px; font-weight: 600;">
-                            <i class="fas fa-ban"></i> This rental has been cancelled
-                        </p>
-                        ${rental.cancelled_reason ? `<p style="color: #721c24; font-size: 12px; margin-top: 5px;">${rental.cancelled_reason}</p>` : ''}
-                    </div>
-                `;
-            }
-            
-            html += `</div>`;
-        });
-        
-        container.innerHTML = html;
-    }
-
-    // SIMPLIFIED RETURN RENTAL
-    async function returnRental(rentalId) {
-        try {
-            if (!confirm('Return this equipment? This will mark the rental as completed.')) {
-                return;
-            }
-            
-            const token = localStorage.getItem('token');
-            
-            const response = await fetch(`${API_BASE_URL}/rentals/${rentalId}/return`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
-                },
-                body: JSON.stringify({
-                    rating: null,
-                    review: null
-                })
-            });
-            
-            if (response.ok) {
-                showMessage('Equipment returned successfully!', false, true);
-                await loadUserRentals();
-            } else {
-                const errorData = await response.json();
-                throw new Error(errorData.detail || 'Failed to return equipment');
-            }
-        } catch (error) {
-            console.error('Error returning rental:', error);
-            showMessage('Failed to return equipment: ' + error.message, true);
-        }
-    }
-
-    // OPEN CANCEL MODAL - UPDATED
-    function openCancelModal(rentalId) {
-        rentalToCancel = rentalId;
-        
-        // Find rental details
-        const rental = userRentals.find(r => (r.id === rentalId) || (r.rental_id === rentalId));
-        
-        if (!rental) {
-            showMessage('Rental not found', true);
-            return;
-        }
-        
-        // Update modal content
-        const modalTitle = document.getElementById('cancel-modal-title');
-        const modalMessage = document.getElementById('cancel-modal-message');
-        
-        if (modalTitle && modalMessage) {
-            modalTitle.textContent = 'Cancel Rental #' + rentalId;
-            
-            // Create a list of equipment in the rental
-            let equipmentList = '';
-            if (rental.items && rental.items.length > 0) {
-                rental.items.forEach((item, index) => {
-                    const equipmentName = item.equipment_name || `Equipment ${item.equipment_id}`;
-                    const quantity = item.quantity || 1;
-                    equipmentList += `${index > 0 ? ', ' : ''}${equipmentName} (Qty: ${quantity})`;
-                });
-            }
-            
-            modalMessage.innerHTML = `
-                Are you sure you want to cancel this rental?<br><br>
-                <strong>Rental Details:</strong><br>
-                • Start Date: ${rental.start_date ? formatDate(rental.start_date) : 'N/A'}<br>
-                • Status: ${rental.status}<br>
-                • Duration: ${rental.duration_days || 1} day${rental.duration_days > 1 ? 's' : ''}<br>
-                • Equipment: ${equipmentList || 'No equipment'}<br><br>
-                <small style="color: #dc3545;">
-                    <i class="fas fa-exclamation-triangle"></i> Note: Cancelling a rental cannot be undone.
-                </small>
-            `;
-        }
-        
-        // Show modal
-        const cancelModal = document.getElementById('cancel-modal');
-        if (cancelModal) {
-            cancelModal.style.display = 'flex';
-        }
-    }
-
-    // Close cancel modal
-    function closeCancelModal() {
-        rentalToCancel = null;
-        const cancelModal = document.getElementById('cancel-modal');
-        if (cancelModal) {
-            cancelModal.style.display = 'none';
-        }
-        
-        // Reset confirm button
-        const confirmCancelBtn = document.getElementById('confirm-cancel-btn');
-        if (confirmCancelBtn) {
-            confirmCancelBtn.disabled = false;
-            confirmCancelBtn.innerHTML = '<i class="fas fa-trash"></i> Yes, Cancel';
-        }
-    }
-
-    // OPEN DELETE MODAL
-    function openDeleteModal(rentalId) {
-        rentalToDelete = rentalId;
-        
-        // Find rental details
-        const rental = userRentals.find(r => (r.id === rentalId) || (r.rental_id === rentalId));
-        
-        if (!rental) {
-            showMessage('Rental not found', true);
-            return;
-        }
-        
-        // Update modal content
-        const modalTitle = document.getElementById('delete-modal-title');
-        const modalMessage = document.getElementById('delete-modal-message');
-        
-        if (modalTitle && modalMessage) {
-            modalTitle.textContent = 'Delete Rental #' + rentalId;
-            
-            // Create a list of equipment in the rental
-            let equipmentList = '';
-            if (rental.items && rental.items.length > 0) {
-                rental.items.forEach((item, index) => {
-                    const equipmentName = item.equipment_name || `Equipment ${item.equipment_id}`;
-                    const quantity = item.quantity || 1;
-                    equipmentList += `${index > 0 ? ', ' : ''}${equipmentName} (Qty: ${quantity})`;
-                });
-            }
-            
-            modalMessage.innerHTML = `
-                Are you sure you want to delete this cancelled rental?<br><br>
-                <strong>Rental Details:</strong><br>
-                • Start Date: ${rental.start_date ? formatDate(rental.start_date) : 'N/A'}<br>
-                • Status: ${rental.status}<br>
-                • Duration: ${rental.duration_days || 1} day${rental.duration_days > 1 ? 's' : ''}<br>
-                • Equipment: ${equipmentList || 'No equipment'}<br><br>
-                <small style="color: #dc3545;">
-                    <i class="fas fa-exclamation-triangle"></i> Note: This action cannot be undone. The rental will be permanently removed from your history.
-                </small>
-            `;
-        }
-        
-        // Show modal
-        const deleteModal = document.getElementById('delete-modal');
-        if (deleteModal) {
-            deleteModal.style.display = 'flex';
-        }
-    }
-
-    // Close delete modal
-    function closeDeleteModal() {
-        rentalToDelete = null;
-        const deleteModal = document.getElementById('delete-modal');
-        if (deleteModal) {
-            deleteModal.style.display = 'none';
-        }
-        
-        // Reset confirm button
-        const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
-        if (confirmDeleteBtn) {
-            confirmDeleteBtn.disabled = false;
-            confirmDeleteBtn.innerHTML = '<i class="fas fa-trash"></i> Yes, Delete';
-        }
-    }
-
-    // CONFIRM DELETE RENTAL - SIMPLIFIED VERSION
-    async function confirmDeleteRental() {
-        if (!rentalToDelete) {
-            showMessage('No rental selected for deletion', true);
-            return;
-        }
-        
-        try {
-            // Disable confirm button
-            const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
-            if (confirmDeleteBtn) {
-                confirmDeleteBtn.disabled = true;
-                confirmDeleteBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Deleting...';
-            }
-            
-            const token = localStorage.getItem('token');
-            
-            // Find rental in our list
-            const rentalIndex = userRentals.findIndex(r => (r.id === rentalToDelete) || (r.rental_id === rentalToDelete));
-            
-            if (rentalIndex === -1) {
-                throw new Error('Rental not found in your list');
-            }
-            
-            const rental = userRentals[rentalIndex];
-            
-            // Check if rental can be deleted (only cancelled rentals)
-            if (rental.status !== 'cancelled') {
-                throw new Error('Can only delete cancelled rentals');
-            }
-            
-            console.log('Deleting rental:', rentalToDelete);
-            
-            // First try to delete from backend if endpoint exists
-            let backendDeleted = false;
-            try {
-                // Try DELETE endpoint
-                const response = await fetch(`${API_BASE_URL}/rentals/${rentalToDelete}`, {
-                    method: 'DELETE',
-                    headers: {
-                        'Authorization': `Bearer ${token}`
-                    }
-                });
-                
-                console.log('Delete response status:', response.status);
-                
-                if (response.ok) {
-                    backendDeleted = true;
-                    console.log('Backend delete successful');
-                } else if (response.status === 404 || response.status === 405) {
-                    // If DELETE method not supported, try POST to a delete endpoint
-                    const postResponse = await fetch(`${API_BASE_URL}/rentals/${rentalToDelete}/delete`, {
-                        method: 'POST',
-                        headers: {
-                            'Authorization': `Bearer ${token}`
-                        }
-                    });
-                    
-                    if (postResponse.ok) {
-                        backendDeleted = true;
-                        console.log('Post delete successful');
-                    }
-                }
-            } catch (backendError) {
-                console.log('Backend delete failed, will remove from frontend only:', backendError);
-            }
-            
-            // Close modal
-            closeDeleteModal();
-            
-            // Remove from local state regardless of backend success
-            userRentals.splice(rentalIndex, 1);
-            
-            // Update UI
-            renderUserRentals();
-            
-            // Show success message
-            if (backendDeleted) {
-                showMessage('Cancelled rental deleted successfully from server!', false, true);
-            } else {
-                showMessage('Cancelled rental removed from your view!', false, true);
-            }
-            
-        } catch (error) {
-            console.error('Error deleting rental:', error);
-            
-            // Even if there's an error, we can still remove it from the frontend display
-            userRentals = userRentals.filter(r => (r.id !== rentalToDelete) && (r.rental_id !== rentalToDelete));
-            renderUserRentals();
-            closeDeleteModal();
-            showMessage('Cancelled rental removed from your view!', false, true);
-            
-            // Re-enable confirm button
-            const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
-            if (confirmDeleteBtn) {
-                confirmDeleteBtn.disabled = false;
-                confirmDeleteBtn.innerHTML = '<i class="fas fa-trash"></i> Yes, Delete';
-            }
-        }
-    }
-
-    // UPDATED CONFIRM CANCEL RENTAL - FIXED ENDPOINT
-    async function confirmCancelRental() {
-        if (!rentalToCancel) {
-            showMessage('No rental selected for cancellation', true);
-            return;
-        }
-        
-        try {
-            // Disable confirm button
-            const confirmCancelBtn = document.getElementById('confirm-cancel-btn');
-            if (confirmCancelBtn) {
-                confirmCancelBtn.disabled = true;
-                confirmCancelBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Cancelling...';
-            }
-            
-            const token = localStorage.getItem('token');
-            
-            // Find rental in our list
-            const rental = userRentals.find(r => (r.id === rentalToCancel) || (r.rental_id === rentalToCancel));
-            
-            if (!rental) {
-                throw new Error('Rental not found in your list');
-            }
-            
-            // Check if rental can be cancelled
-            if (rental.status !== 'pending') {
-                throw new Error('Can only cancel pending rentals');
-            }
-            
-            if (rental.returned) {
-                throw new Error('This rental has already been returned');
-            }
-            
-            console.log('Cancelling rental:', rentalToCancel);
-            
-            // USE THE CORRECT ENDPOINT: POST /rentals/{rental_id}/cancel
-            const response = await fetch(`${API_BASE_URL}/rentals/${rentalToCancel}/cancel`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
-                },
-                body: JSON.stringify({
-                    reason: "Cancelled by student"
-                })
-            });
-            
-            console.log('Cancel response status:', response.status);
-            
-            if (response.ok) {
-                const result = await response.json();
-                console.log('Cancel successful:', result);
-                
-                // Close modal
-                closeCancelModal();
-                
-                // Show success message
-                showMessage('Rental cancelled successfully!', false, true);
-                
-                // Update local state immediately
-                const rentalIndex = userRentals.findIndex(r => (r.id === rentalToCancel) || (r.rental_id === rentalToCancel));
-                if (rentalIndex !== -1) {
-                    userRentals[rentalIndex].status = 'cancelled';
-                    userRentals[rentalIndex].cancelled_reason = 'Cancelled by student';
-                    renderUserRentals();
-                }
-                
-                // Reload rentals to confirm
-                setTimeout(() => {
-                    loadUserRentals();
-                }, 1000);
-                
-            } else {
-                let errorMessage = 'Failed to cancel rental';
-                try {
-                    const errorData = await response.json();
-                    console.log('Error response:', errorData);
-                    
-                    if (errorData.detail) {
-                        errorMessage = errorData.detail;
-                    }
-                } catch (e) {
-                    errorMessage = `Error ${response.status}: ${response.statusText}`;
-                }
-                
-                throw new Error(errorMessage);
-            }
-            
-        } catch (error) {
-            console.error('Error cancelling rental:', error);
-            showMessage('Failed to cancel rental: ' + error.message, true);
-            
-            // Re-enable confirm button
-            const confirmCancelBtn = document.getElementById('confirm-cancel-btn');
-            if (confirmCancelBtn) {
-                confirmCancelBtn.disabled = false;
-                confirmCancelBtn.innerHTML = '<i class="fas fa-trash"></i> Yes, Cancel';
-            }
-        }
-    }
-
     function toggleItemSelection(equipmentId) {
         const checkbox = document.querySelector(`input[data-equipment-id="${equipmentId}"]`);
         if (checkbox) {
@@ -2359,7 +2917,6 @@
                 selectedItems.add(equipmentId);
             } else {
                 selectedItems.delete(equipmentId);
-                // Uncheck select-all if any item is unchecked
                 const selectAllCheckbox = document.getElementById('select-all-checkbox');
                 if (selectAllCheckbox) {
                     selectAllCheckbox.checked = false;
@@ -2394,7 +2951,6 @@
             return;
         }
         
-        // Set modal title
         let title = '';
         if (type === 'all') {
             title = 'Request Pickup for All Items';
@@ -2409,10 +2965,8 @@
             modalTitle.textContent = title;
         }
         
-        // Update summary
         updateRentalModalSummary();
         
-        // Show modal
         const rentalModal = document.getElementById('rental-modal');
         if (rentalModal) {
             rentalModal.style.display = 'flex';
@@ -2451,17 +3005,34 @@
         } else if (currentRentalType === 'selected') {
             itemsToRent = cartItems.filter(item => selectedItems.has(item.equipment_id));
         } else {
-            // Single item
             const item = cartItems.find(i => i.equipment_id === currentRentalType);
             if (item) {
                 itemsToRent = [item];
             }
         }
         
-        const totalItems = itemsToRent.reduce((total, item) => total + item.quantity, 0);
-        const totalCost = 100.00 * totalItems * duration; // Simplified pricing
+        let totalItems = 0;
+        let totalCost = 0;
+        let itemsList = '';
         
-        // Calculate estimated end date
+        itemsToRent.forEach((item, index) => {
+            const equipment = equipmentDetails[item.equipment_id] || {
+                name: `Equipment ${item.equipment_id}`,
+                price_php: 100.00
+            };
+            
+            totalItems += item.quantity;
+            const itemCost = equipment.price_php * item.quantity * duration;
+            totalCost += itemCost;
+            
+            itemsList += `
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 14px;">
+                    <span>${index + 1}. ${equipment.name} (Qty: ${item.quantity})</span>
+                    <span style="color: var(--secondary-orange); font-weight: 600;">P${itemCost.toFixed(2)}</span>
+                </div>
+            `;
+        });
+        
         const estimatedStartDate = pickupDate;
         const estimatedEndDate = calculateEndDate(estimatedStartDate, duration);
         
@@ -2470,10 +3041,20 @@
                 <h4 style="margin-bottom: 15px; color: var(--dark-text);">Pickup Request Summary</h4>
                 <p><strong>Requested Pickup Date:</strong> ${formatDate(pickupDate)}</p>
                 <p><strong>Rental Duration:</strong> ${duration} day${duration > 1 ? 's' : ''}</p>
+                
+                ${itemsToRent.length > 0 ? `
+                    <div style="margin: 15px 0;">
+                        <p style="font-weight: 600; margin-bottom: 8px;">Equipment to Rent:</p>
+                        ${itemsList}
+                    </div>
+                ` : ''}
+                
                 <p><strong>Important Notice:</strong></p>
                 <div style="background: #fff3cd; padding: 10px; border-radius: 5px; margin: 10px 0; border-left: 4px solid #ffc107;">
                     <p style="color: #856404; margin: 0; font-size: 14px;">
                         <i class="fas fa-exclamation-triangle"></i> Rentals will be automatically cancelled if not picked up within 2 hours of the start time.
+                        <br><br>
+                        <i class="fas fa-exclamation-circle" style="color: #dc3545;"></i> <strong style="color: #dc3545;">LATE FEE WARNING:</strong> Late fees are 100% of rental price per day if equipment is not returned on time!
                     </p>
                 </div>
                 <p><strong>Estimated Timeline:</strong></p>
@@ -2483,7 +3064,7 @@
                     <li>Return by: ${formatDate(estimatedEndDate)} (estimated)</li>
                 </ul>
                 <p><strong>Total Items:</strong> ${totalItems} item${totalItems > 1 ? 's' : ''}</p>
-                <p><strong>Estimated Total Cost:</strong> <span style="color: var(--secondary-orange); font-weight: bold;">P${totalCost.toFixed(2)}</span></p>
+                <p><strong>Estimated Total Cost:</strong> <span style="color: var(--secondary-orange); font-weight: bold; font-size: 18px;">P${totalCost.toFixed(2)}</span></p>
             </div>
         `;
         
@@ -2512,7 +3093,6 @@
             return;
         }
         
-        // Get items to rent based on currentRentalType
         let itemsToRent = [];
         if (currentRentalType === 'all') {
             itemsToRent = cartItems;
@@ -2528,7 +3108,6 @@
         console.log('Items to rent:', itemsToRent);
         
         try {
-            // Disable confirm button
             const confirmBtn = document.getElementById('confirm-rental-btn');
             if (confirmBtn) {
                 confirmBtn.disabled = true;
@@ -2537,10 +3116,8 @@
             
             console.log('=== DEBUG: Creating rental request ===');
             
-            // For single or selected item rental, we need to create a temporary cart
             if (currentRentalType !== 'all') {
                 console.log('Clearing and recreating cart for selected items');
-                // Clear current cart
                 await fetch(`${API_BASE_URL}/cart/clear`, {
                     method: 'POST',
                     headers: {
@@ -2548,7 +3125,6 @@
                     }
                 });
                 
-                // Add only the items we want to rent to a new cart
                 for (const item of itemsToRent) {
                     await fetch(`${API_BASE_URL}/cart/add`, {
                         method: 'POST',
@@ -2564,7 +3140,6 @@
                 }
             }
             
-            // Now create the rental REQUEST
             const rentalRequestData = {
                 start_date: pickupDate + 'T00:00:00',
                 duration_days: duration
@@ -2600,17 +3175,13 @@
             const result = await response.json();
             console.log('Rental request created successfully:', result);
             
-            // Close modal
             closeRentalModal();
             
-            // Clear the cart and update UI immediately
-            console.log('Clearing cart and updating UI');
             cartItems = [];
             selectedItems.clear();
             updateCartCount();
             renderCartItems();
             
-            // Show success message with auto-cancel warning
             showMessage(
                 `Rental request submitted! Rental ID: ${result.rental_id}. ` +
                 `Please pick up equipment within 2 hours of start time to avoid automatic cancellation.`, 
@@ -2618,7 +3189,6 @@
                 true
             );
             
-            // Reload rentals to show the new request
             console.log('Reloading rentals...');
             await loadUserRentals();
             console.log('Rentals reloaded');
@@ -2627,14 +3197,12 @@
             console.error('Error creating rental request:', error);
             showMessage('Failed to submit rental request: ' + error.message, true);
             
-            // Re-enable confirm button
             const confirmBtn = document.getElementById('confirm-rental-btn');
             if (confirmBtn) {
                 confirmBtn.disabled = false;
                 confirmBtn.innerHTML = '<i class="fas fa-calendar-check"></i> Request Pickup';
             }
             
-            // Reload cart to restore original state
             loadCart();
         }
     }
@@ -2661,7 +3229,6 @@
         try {
             const token = localStorage.getItem('token');
             
-            // Remove all then add new quantity
             await fetch(`${API_BASE_URL}/cart/remove`, {
                 method: 'POST',
                 headers: {
@@ -2670,7 +3237,7 @@
                 },
                 body: JSON.stringify({
                     equipment_id: equipmentId,
-                    quantity: 999 // Remove all
+                    quantity: 999
                 })
             });
             
@@ -2686,13 +3253,11 @@
                 })
             });
             
-            // Update local array
             const itemIndex = cartItems.findIndex(item => item.equipment_id === equipmentId);
             if (itemIndex > -1) {
                 cartItems[itemIndex].quantity = newQuantity;
             }
             
-            // Update UI
             updateCartCount();
             renderCartItems();
             
@@ -2720,11 +3285,9 @@
                 throw new Error(`Failed to remove item: ${response.status}`);
             }
             
-            // Remove from local arrays
             cartItems = cartItems.filter(item => item.equipment_id !== equipmentId);
             selectedItems.delete(equipmentId);
             
-            // Update UI
             updateCartCount();
             renderCartItems();
             updateSelectedCount();
@@ -2742,12 +3305,10 @@
         
         if (!confirm(`Remove ${selectedItems.size} selected item(s) from cart?`)) return;
         
-        // Remove each selected item
         for (const equipmentId of selectedItems) {
             await removeItemCompletely(equipmentId);
         }
         
-        // Clear selection
         selectedItems.clear();
         const selectAllCheckbox = document.getElementById('select-all-checkbox');
         if (selectAllCheckbox) {
@@ -2853,7 +3414,7 @@
         try {
             const date = new Date(dateString);
             if (isNaN(date.getTime())) {
-                return dateString; // Return original if invalid
+                return dateString;
             }
             return date.toLocaleDateString('en-US', { 
                 weekday: 'short', 
@@ -2864,24 +3425,6 @@
         } catch (error) {
             console.error('Error formatting date:', error);
             return dateString;
-        }
-    }
-
-    function formatTime(dateString) {
-        if (!dateString) return '';
-        try {
-            const date = new Date(dateString);
-            if (isNaN(date.getTime())) {
-                return dateString;
-            }
-            return date.toLocaleTimeString('en-US', { 
-                hour: '2-digit', 
-                minute: '2-digit',
-                hour12: true
-            });
-        } catch (error) {
-            console.error('Error formatting time:', error);
-            return '';
         }
     }
 

@@ -3,6 +3,7 @@ from pydantic import BaseModel, EmailStr, Field, field_validator, ValidationErro
 from typing import Optional, List
 from datetime import datetime
 
+
 # --- Users ---
 class UserCreate(BaseModel):
     email: EmailStr
@@ -153,3 +154,4 @@ class RentalCreate(BaseModel):
 class RentalReturn(BaseModel):
     rating: int | None = Field(None, ge=1, le=5)
     review: str | None = None
+

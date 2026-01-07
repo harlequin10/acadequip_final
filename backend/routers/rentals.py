@@ -1,5 +1,5 @@
-# routers/rentals.py - UPDATED VERSION
-from fastapi import APIRouter, Depends, HTTPException
+# routers/rentals.py - UPDATED VERSION WITH AUTO-CANCEL
+from fastapi import APIRouter, Depends, HTTPException, BackgroundTasks
 from auth import get_current_user
 from db import db
 from utils import to_oid, add_days, now_utc
@@ -7,6 +7,7 @@ from models import RentalCreate, RentalReturn
 from datetime import datetime, timedelta
 from typing import List, Optional
 from pydantic import BaseModel
+import asyncio
 
 router = APIRouter(prefix="/rentals", tags=["rentals"])
 
@@ -17,11 +18,61 @@ class UpdateRentalStatus(BaseModel):
     status: str
     cancelled_reason: Optional[str] = None
 
+# Background task for auto-cancellation
+async def check_and_cancel_expired_rentals():
+    """Check for and cancel expired rentals"""
+    try:
+        # Find rentals that are pending and started more than 2 hours ago
+        two_hours_ago = now_utc() - timedelta(hours=2)
+        
+        expired_rentals = []
+        cursor = db.rentals.find({
+            "status": "pending",
+            "start_date": {"$lt": two_hours_ago}
+        })
+        
+        async for rental in cursor:
+            # Return available_count back to equipment
+            for item in rental.get("items", []):
+                await db.equipment.update_one(
+                    {"_id": item["equipment_id"]}, 
+                    {"$inc": {"available_count": item.get("quantity", 0)}}
+                )
+            
+            # Update rental status
+            await db.rentals.update_one(
+                {"_id": rental["_id"]},
+                {"$set": {
+                    "status": "cancelled",
+                    "cancelled_at": now_utc(),
+                    "cancelled_reason": "Auto-cancelled: Not picked up within 2 hours",
+                    "last_updated": now_utc()
+                }}
+            )
+            
+            expired_rentals.append(str(rental["_id"]))
+        
+        if expired_rentals:
+            print(f"[AUTO-CANCEL] Cancelled {len(expired_rentals)} expired rentals: {expired_rentals}")
+        return len(expired_rentals)
+        
+    except Exception as e:
+        print(f"[AUTO-CANCEL ERROR] {e}")
+        return 0
+
+# Run auto-cancel check when creating new rental
+async def check_expired_on_rental_creation():
+    """Check for expired rentals when creating a new rental"""
+    await check_and_cancel_expired_rentals()
+
 # Create rental from cart (student) - UPDATED
 @router.post("/create")
-async def create_rental(payload: RentalCreate, current=Depends(get_current_user)):
+async def create_rental(payload: RentalCreate, background_tasks: BackgroundTasks, current=Depends(get_current_user)):
     if current["role"] != "student":
         raise HTTPException(status_code=403, detail="Only students can create rentals")
+    
+    # First check for any expired rentals
+    background_tasks.add_task(check_expired_on_rental_creation)
     
     cart = await db.carts.find_one({"student_id": to_oid(current["id"])})
     if not cart or not cart.get("items"):
@@ -428,3 +479,105 @@ async def update_rental(
     await db.rentals.update_one({"_id": to_oid(rental_id)}, {"$set": updates})
     
     return {"message": "Rental updated successfully"}
+
+# ========== DELETE RENTAL ENDPOINT ==========
+@router.delete("/{rental_id}")
+async def delete_rental(rental_id: str, current=Depends(get_current_user)):
+    """Delete a rental (manager only or owner if cancelled/returned)"""
+    rental = await db.rentals.find_one({"_id": to_oid(rental_id)})
+    if not rental:
+        raise HTTPException(status_code=404, detail="Rental not found")
+    
+    # Check permissions - student can delete their own cancelled/returned rentals
+    is_owner = str(rental["student_id"]) == current["id"]
+    
+    if not is_owner and current["role"] not in ["manager", "staff"]:
+        raise HTTPException(status_code=403, detail="Not authorized to delete this rental")
+    
+    # Check if rental can be deleted
+    allowed_statuses = ["cancelled", "completed", "returned"]
+    current_status = rental.get("status", "pending")
+    
+    if current_status not in allowed_statuses:
+        raise HTTPException(
+            status_code=400, 
+            detail=f"Can only delete rentals with status: {', '.join(allowed_statuses)}"
+        )
+    
+    # Only students can delete their own rentals if they're cancelled/returned
+    if is_owner and current["role"] == "student" and current_status not in ["cancelled", "completed", "returned"]:
+        raise HTTPException(
+            status_code=403,
+            detail="Students can only delete their own cancelled or returned rentals"
+        )
+    
+    # Delete from database
+    result = await db.rentals.delete_one({"_id": to_oid(rental_id)})
+    
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Rental not found")
+    
+    return {"message": "Rental deleted successfully"}
+
+# Check for auto-cancel on every rental list request
+@router.get("/check/auto-cancel")
+async def check_auto_cancel(current=Depends(get_current_user)):
+    """Check for and auto-cancel expired rentals"""
+    if current["role"] not in ["manager", "staff", "student"]:
+        raise HTTPException(status_code=403, detail="Not authorized")
+    
+    try:
+        # Find rentals that are pending and started more than 2 hours ago
+        two_hours_ago = now_utc() - timedelta(hours=2)
+        
+        expired_rentals = []
+        # Only check user's own rentals if student
+        if current["role"] == "student":
+            query = {
+                "student_id": to_oid(current["id"]),
+                "status": "pending",
+                "start_date": {"$lt": two_hours_ago}
+            }
+        else:
+            query = {
+                "status": "pending",
+                "start_date": {"$lt": two_hours_ago}
+            }
+        
+        cursor = db.rentals.find(query)
+        
+        async for rental in cursor:
+            # Return available_count back to equipment
+            for item in rental.get("items", []):
+                await db.equipment.update_one(
+                    {"_id": item["equipment_id"]}, 
+                    {"$inc": {"available_count": item.get("quantity", 0)}}
+                )
+            
+            # Update rental status
+            await db.rentals.update_one(
+                {"_id": rental["_id"]},
+                {"$set": {
+                    "status": "cancelled",
+                    "cancelled_at": now_utc(),
+                    "cancelled_reason": "Auto-cancelled: Not picked up within 2 hours",
+                    "last_updated": now_utc()
+                }}
+            )
+            
+            expired_rentals.append(str(rental["_id"]))
+        
+        if expired_rentals:
+            print(f"[AUTO-CANCEL] Cancelled {len(expired_rentals)} expired rentals: {expired_rentals}")
+            return {
+                "message": f"Auto-cancelled {len(expired_rentals)} expired rentals",
+                "cancelled_rentals": expired_rentals,
+                "count": len(expired_rentals)
+            }
+        
+        return {"message": "No expired rentals found", "count": 0}
+        
+    except Exception as e:
+        print(f"[AUTO-CANCEL ERROR] {e}")
+        raise HTTPException(status_code=500, detail=f"Error auto-cancelling rentals: {str(e)}")
+
